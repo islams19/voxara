@@ -385,8 +385,12 @@ Test-side issues found and corrected along the way (not app bugs):
 | --- | --- | --- |
 | Chromium 1260 (Playwright 1.66.1) | Full suite, 38 tests | **38 / 38 passed** — 9 min 13 s, 5 workers, 0 retries |
 | Chromium 1260 | `smoke.spec.ts` (inside the full run) | passed in 72.9 s — real model download + speech, lip-sync (≥ 3 mouth shapes), ≥ 3 highlighted words, progress, natural finish, blob cleanup, zero console/page errors, same-origin only |
-| Firefox 162.0.1 | `smoke.spec.ts` against the local preview | **passed** (run alongside WebKit; whole two-test run 3.1 min) — all of the above assertions, real Kokoro-82M speech |
+| Firefox 162.0.1 | `smoke.spec.ts` against the local preview | **passed** — all of the above assertions, real Kokoro-82M speech; passed both alongside WebKit (3.1 min) and on the final test file together with Chromium (`2 passed (1.2m)`) |
 | WebKit 27.2 | `smoke.spec.ts` against the local preview | **cannot play audio in this environment** — see below |
+
+After the navigation fix described in §5.8 (the only test change made after the full
+38-test run), `npx playwright test tests/smoke.spec.ts --project=chromium
+--project=firefox` against the local preview reported **2 passed (1.2 m)**.
 
 **WebKit / Safari.** In Playwright's headless WebKit 27.2 on Windows the page itself loads,
 renders and reports itself ready, but the browser cannot start playback of *any* audio. A
