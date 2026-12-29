@@ -419,7 +419,7 @@ Site: <https://islams19.github.io/voxara/> · repository:
 | `ort/ort-wasm-simd-threaded.jsep.wasm` | 200, `application/wasm`, `Content-Length: 21596019` |
 | `ort/ort-wasm-simd-threaded.jsep.mjs` | 200, `text/javascript`, 44,484 bytes |
 | `models/kokoro/voices/af_heart.bin` | 200, 522,240 bytes |
-| `models/kokoro/config.json` / `theme-init.js` / `og-image.png` | 200 / 200 / 200 (`image/png`, 384,754 bytes) |
+| `models/kokoro/config.json` / `theme-init.js` / `og-image.png` | 200 / 200 / 200 (`image/png`, 381,834 bytes — identical to local `dist/og-image.png`) |
 | `smoke.spec.ts` on the live URL, **Chromium** | **passed** |
 | `smoke.spec.ts` on the live URL, **Firefox** | **passed** |
 
