@@ -14,7 +14,9 @@ the screenshots in [`docs/media/`](media) unless stated otherwise.
 - **Live site:** <https://islams19.github.io/voxara/> — key files (HTML, app assets,
   PDF.js runtime/samples, model and ORT WASM) verified byte-for-byte against the local
   build and exercised by the smoke tests on the deployed files.
-- **Last run:** 30 December 2026 (local preview and live GitHub Pages deployment).
+- **Last run:** 1 January 2027 (local preview and live GitHub Pages deployment). A
+  hiring-manager / technical walkthrough of the implementation lives in
+  [`docs/CODE_WALKTHROUGH.md`](CODE_WALKTHROUGH.md) and is linked from the site footer.
 
 ---
 
@@ -277,21 +279,21 @@ retries 0:
 
 | Suite | Tests | Passed | Failed | Skipped | Sum of test durations |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `ui.spec.ts` — landing, theme, avatars/voices, editor, sliders, accessibility, 6 viewports + mobile flow | 21 | 21 | 0 | 0 | 40.9 s |
-| `device.spec.ts` — Web Speech API engine against the deterministic stub | 6 | 6 | 0 | 0 | 27.1 s |
-| `failure.spec.ts` — real model download failure, retry, device fallback | 2 | 2 | 0 | 0 | 19.9 s |
-| `neural.spec.ts` — real Kokoro-82M + ONNX Runtime, serial on one page | 8 | 8 | 0 | 0 | 402.5 s |
-| `reader-plan.spec.ts` — pure reading-order engine | 13 | 13 | 0 | 0 | 0.2 s |
-| `reader.spec.ts` — real PDF.js reader end-to-end (device stub + 2 real-neural tests) | 21 | 21 | 0 | 0 | 132.8 s |
-| `smoke.spec.ts` — real model speech + reader sample render (Chromium) | 2 | 2 | 0 | 0 | 37.5 s |
-| **Total** | **73** | **73** | **0** | **0** | **660.8 s** |
+| `ui.spec.ts` — landing, theme, avatars/voices, editor, sliders, accessibility, 6 viewports + mobile flow | 21 | 21 | 0 | 0 | 37.3 s |
+| `device.spec.ts` — Web Speech API engine against the deterministic stub | 6 | 6 | 0 | 0 | 24.2 s |
+| `failure.spec.ts` — real model download failure, retry, device fallback | 2 | 2 | 0 | 0 | 19.1 s |
+| `neural.spec.ts` — real Kokoro-82M + ONNX Runtime, serial on one page | 8 | 8 | 0 | 0 | 385.4 s |
+| `reader-plan.spec.ts` — pure reading-order engine | 13 | 13 | 0 | 0 | 0.1 s |
+| `reader.spec.ts` — real PDF.js reader end-to-end (device stub + 2 real-neural tests) | 21 | 21 | 0 | 0 | 120.2 s |
+| `smoke.spec.ts` — real model speech + reader sample render (Chromium) | 2 | 2 | 0 | 0 | 34.4 s |
+| **Total** | **73** | **73** | **0** | **0** | **620.6 s** |
 
-- **Wall-clock time:** 425.3 s (7 min 5 s) with 2 workers; `expected: 73, unexpected: 0,
+- **Wall-clock time:** 408.4 s (6 min 48 s) with 2 workers; `expected: 73, unexpected: 0,
   flaky: 0, skipped: 0`. The suite was run with the standard reporters (`list`, `html`,
   `json`) into a clean `test-results/` directory.
-- The slowest test is the 14-sentence real-neural long-script test (234.6 s). The reader's
-  two real-neural tests took 28.5 s (password unlock + real model + 2 sentences + blob
-  cleanup) and 2.0 s (idle voice switch); all 21 reader end-to-end tests total 132.8 s,
+- The slowest test is the 14-sentence real-neural long-script test (233.2 s). The reader's
+  two real-neural tests took 26.8 s (password unlock + real model + 2 sentences + blob
+  cleanup) and 3.1 s (idle voice switch); all 21 reader end-to-end tests total 120.2 s,
   nearly all against real PDF.js rendering.
 
 ---
@@ -509,7 +511,7 @@ GPU); studio values are from `docs/media/metrics.json`. Real phones/desktops wil
 | Live speed change | Instant (`playbackRate` only, no synthesis) |
 | 14-sentence script | 14 blob URLs created; ≥ 4 older ones revoked; ≤ 5 live at any time |
 | Reader first open (fixture) | On demand only: lazy PDF.js chunk 443.9 KB (133.3 KB gzip) + self-hosted worker 1.27 MB, plus CMaps/fonts/ICC/WASM as each PDF needs them; two-column fixture opens/renders in ~1–3 s in tests (including worker/font fetch) |
-| Reader neural test | Password unlock + real model load + 2 real sentences + finish + blob cleanup in 28.5 s under local preview |
+| Reader neural test | Password unlock + real model load + 2 real sentences + finish + blob cleanup in 26.8 s under local preview |
 | Build output | `dist/` **121.5 MB, 235 files** (models 94.1 MB: 88 MB ONNX model + 12 voices ~6 MB; ORT WASM 20.6 MB; PDF.js assets 3.53 MB / 199 files; samples 12 KB; app JS 132 KB, CSS 61 KB; lazy PDF chunk 444 KB; neural worker bundle 2.2 MB) |
 
 Memory: each synthesized sentence lives only as a blob URL plus its 50 fps envelope
@@ -578,7 +580,7 @@ Test-side issues found and corrected along the way (not app bugs):
   pause/resume sentence exceeded 60 s under 6 workers. Fixes: check for the following
   `playing` state after restart, pause immediately and assert against the captured unit,
   cap workers at 2 and allow 120 s for the slow long-sentence neural start. The final clean
-  full run passed 73 / 73 in 7 min 5 s (§4). App timing and assertions were not weakened.
+  full run passed 73 / 73 in 6 min 48 s (§4). App timing and assertions were not weakened.
 - One Firefox `smoke.spec.ts` run failed inside `browserContext.close` with a Playwright
   trace-screencast `ENOENT` while saving artifacts (no assertion or app error was reported);
   after clearing `test-results/` a clean rerun passed 2 / 2 in 1.1 min. This was a test
@@ -635,10 +637,10 @@ Test-side issues found and corrected along the way (not app bugs):
 
 | Engine | Scope | Result |
 | --- | --- | --- |
-| Chromium 1260 (Playwright 1.66.1) | Full suite, 73 tests | **73 / 73 passed** (7 min 5 s, 2 workers, 0 failed/skipped/flaky) |
-| Chromium 1260 | `smoke.spec.ts` (inside the full run) | **2 / 2 passed** (37.5 s) |
-| Firefox 162.0.1 | `smoke.spec.ts` against the local preview (studio speech + reader render) | **2 / 2 passed** (1.1 min, clean rerun) |
-| WebKit 27.2 | reader render test against the local preview | **1 / 1 passed** (13.3 s) |
+| Chromium 1260 (Playwright 1.66.1) | Full suite, 73 tests | **73 / 73 passed** (6 min 48 s, 2 workers, 0 failed/skipped/flaky) |
+| Chromium 1260 | `smoke.spec.ts` (inside the full run) | **2 / 2 passed** (34.4 s) |
+| Firefox 162.0.1 | `smoke.spec.ts` against the local preview (studio speech + reader render) | **2 / 2 passed** (1.1 min) |
+| WebKit 27.2 | reader render test against the local preview | **1 / 1 passed** (11.2 s) |
 | WebKit 27.2 | studio `smoke.spec.ts` against the local preview | **cannot play audio in this environment** — see below |
 
 **WebKit / Safari.** In Playwright's headless WebKit 27.2 on Windows the page itself loads,
@@ -661,20 +663,21 @@ Site: <https://islams19.github.io/voxara/> · repository:
 <https://github.com/islams19/voxara> (`main` = source, `gh-pages` = the contents of
 `dist/` plus `.nojekyll`).
 
-Deployed on 30 December 2026 from a fresh `dist/` (235 files, 121.5 MB) plus `.nojekyll`
-as `gh-pages` commit `a377829`; GitHub Pages reported `status: built` for that commit and
+Deployed on 1 January 2027 from a fresh `dist/` (235 files, 121.5 MB) plus `.nojekyll`
+as `gh-pages` commit `7a7bd52`; GitHub Pages reported `status: built` for that commit and
 serves `https://islams19.github.io/voxara/` over HTTPS.
 
 | Check | Result |
 | --- | --- |
-| Pages source / build | `gh-pages` branch, HTTPS enforced; Pages build for `a377829` status `built` |
-| Local build vs live bytes (SHA-256) | **27 / 27 checked files identical**: `index.html` (51,512 bytes), app JS/CSS/fonts, lazy `pdf-*.js` chunk (443,918 bytes), `tts.worker-*.js` (2,219,495 bytes), `pdfjs/pdf.worker.min.mjs` (1,271,915 bytes), `pdfjs/VERSION.txt`, a CMap, all 10 standard fonts, all 3 PDF.js WASM decoders, both sample PDFs, `models/kokoro/onnx/model_quantized.onnx` (92,361,116 bytes) and `ort/ort-wasm-simd-threaded.jsep.wasm` (21,596,019 bytes) |
+| Pages source / build | `gh-pages` branch, HTTPS enforced; Pages build for `7a7bd52` status `built` |
+| Local build vs live bytes (SHA-256) | **27 / 27 checked files identical**: `index.html` (51,776 bytes), app JS/CSS/fonts, lazy `pdf-*.js` chunk (443,918 bytes), `tts.worker-*.js` (2,219,495 bytes), `pdfjs/pdf.worker.min.mjs` (1,271,915 bytes), `pdfjs/VERSION.txt`, a CMap, all 10 standard fonts, all 3 PDF.js WASM decoders, both sample PDFs, `models/kokoro/onnx/model_quantized.onnx` (92,361,116 bytes) and `ort/ort-wasm-simd-threaded.jsep.wasm` (21,596,019 bytes) |
 | Production CSP in live HTML | Exact policy present (`default-src 'self'` … `object-src 'none'`, no `unsafe-inline`/`unsafe-eval`) |
 | Live PDF.js assets | Worker and VERSION returned 200 same-origin; VERSION reports `pdfjs-dist 6.5.438`; reader markup (`#readerShell`) present |
+| Documentation links in live footer | `Testing report` and `Code walkthrough` links present, pointing to `docs/TESTING_REPORT.md` and `docs/CODE_WALKTHROUGH.md` on `main` |
 | Live smoke — Chromium | **2 / 2 passed** (studio real-model speech + reader two-column sample) |
 | Live smoke — Firefox | **2 / 2 passed** (studio real-model speech + reader two-column sample) |
-| Live reader render smoke — WebKit | **1 / 1 passed** (15.3 s) |
-| Live Chromium + Firefox smoke combined | **4 / 4 passed** (1.6 min, 2 workers) |
+| Live reader render smoke — WebKit | **1 / 1 passed** (8.5 s) |
+| Live Chromium + Firefox smoke combined | **4 / 4 passed** (54.5 s, 2 workers) |
 
 The live smoke tests confirm the deployed page makes no third-party requests, has zero
 CSP violations and zero console/page errors while downloading/speaking with the real

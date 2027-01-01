@@ -2,7 +2,7 @@
   "load": {
     "domContentLoaded": 119,
     "load": 167,
-    "htmlGzipBytes": 11780,
+    "htmlGzipBytes": 11818,
     "resources": [
       {
         "path": "/voxara/theme-init.js",

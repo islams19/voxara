@@ -375,7 +375,7 @@ Two separate storage contracts:
   can assert exact sentence order/counts/rectangles and cover two-column, single-column,
   cross-column/cross-page sentences, hyphenation, equations, tables, footnotes, scans,
   partial scans, encryption, corruption and truncation.
-- **Final results (30 Dec 2026):** Chromium 73/73 passed in 7 min 5 s (2 workers); Firefox
+- **Final results (1 Jan 2027):** Chromium 73/73 passed in 6 min 48 s (2 workers); Firefox
   smoke 2/2 local and live; WebKit reader render smoke 1/1 local and live; live smoke
   Chromium+Firefox 4/4; live key files 27/27 byte-identical by SHA-256. Headless WebKit on
   Windows has no audio backend, so real Safari audio remains an honest unverified item.
