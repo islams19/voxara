@@ -136,16 +136,39 @@ prepared in advance and old audio is released to keep memory low.
 `ReaderPlayer` deliberately depends on a narrow interface instead of importing `main.ts`:
 
 ```ts
+// Defines the connection between ReaderPlayer and the main application.
+// Allows ReaderPlayer to work without directly depending on main.ts.
 export interface ReaderHost {
+
+  // Returns the currently selected speech engine.
   getEngine(): EngineKind;
+
+  // Returns the ID of the selected voice.
   getVoiceId(): string;
-  getVolume(): number;                                  // 0..1
+
+  // Returns the volume level between 0 and 1.
+  getVolume(): number;
+
+  // Returns the selected device voice, or null if unavailable.
   getDeviceVoice(): SpeechSynthesisVoice | null;
+
+  // Checks whether the device supports speech synthesis.
   isDeviceSpeechSupported(): boolean;
+
+  // Checks whether the neural speech model is ready.
   isModelReady(): boolean;
+
+  // Asynchronously generates neural speech from text.
   generateNeural(text: string, voice: string): Promise<NeuralResult>;
+
+  // Cancels pending neural speech generation.
   cancelNeural(): void;
+
+  // Stops the Studio's audio playback.
   stopStudio(): void;
+
+  // Provides access to the device-based audio player.
+  // Readonly prevents reassignment of this property.
   readonly devicePlayer: DevicePlayer;
 }
 ```
@@ -153,19 +176,45 @@ export interface ReaderHost {
 The concrete adapter is created in `src/main.ts` when the reader initializes:
 
 ```ts
+// Initializes the reader and provides access to application services.
 reader = initReader({
+
+  // Gets the currently selected speech engine.
   getEngine: () => engine,
+
+  // Gets the currently selected voice ID.
   getVoiceId: () => voiceId,
+
+  // Converts the volume from 0–100 to 0–1.
   getVolume: () => volume / 100,
+
+  // Retrieves the currently selected device voice.
   getDeviceVoice: () => currentDeviceVoice(),
+
+  // Checks whether device speech synthesis is supported.
   isDeviceSpeechSupported: () => isSpeechSupported(),
+
+  // Checks whether the neural speech model is ready.
   isModelReady: () => modelReady,
+
+  // Generates neural speech using the provided text and voice.
   generateNeural: (text, voice) => neural.generate(text, voice),
+
+  // Cancels pending neural speech generation.
   cancelNeural: () => neural.cancelPending(),
+
+  // Stops Studio playback to prevent overlapping audio.
   stopStudio: () => {
+
+    // Stops playback if the Studio is not idle or is active.
     if (state !== 'idle' || active) stopPlayback();
   },
+
+  // Shares the existing device audio player with the reader.
   devicePlayer,
+
+  // Additional services for voice selection, engine selection,
+  // and displaying notification messages.
   // ...device voice list/selection, setEngine, setVoice, showToast
 });
 ```
