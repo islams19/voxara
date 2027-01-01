@@ -14,6 +14,9 @@ chosen, why, and which limitations were accepted and disclosed in the product.
 6. **Full transport controls** — play, pause, resume, stop, restart, speed, volume,
    progress/time — for scripts up to article length, on mobile and desktop.
 7. **Static hosting** on a free tier, with a small operational surface.
+8. **Research Paper Reader** (added for this iteration) — read real PDFs aloud in human
+   reading order, highlight the current sentence on the rendered page, and keep PDFs
+   on-device under the same zero-cost, no-account constraints.
 
 ## 2. Text-to-speech evaluation
 
@@ -151,18 +154,113 @@ active word visible for long scripts.
   device errors are mapped to human-readable causes; offline/failed fetches never leave
   the UI stuck because every session is guarded by run tokens and `AbortError` handling.
 
-## 7. Hosting
+## 7. Research Paper Reader
+
+### 7.1 Requirements and constraints
+
+The reader was added after the studio with the same non-negotiables: **free of charge
+today and in the future** (no paid PDF API, cloud OCR, conversion service, subscription or
+card requirement), **on-device privacy**, reading the **actual paper** rather than a
+summary, human reading order for single- and double-column papers, and full controls and
+viewer. That rules out any server-side PDF processing or hosted document AI.
+
+### 7.2 PDF engine evaluation
+
+| Option | Cost / licence | Where processing runs | Why chosen or not |
+| --- | --- | --- | --- |
+| **PDF.js (`pdfjs-dist`)** | **Free, Apache-2.0** (no accounts, keys or API tiers) | **In the browser**; worker + fonts + CMaps + WASM self-hosted | **Chosen.** Mature open-source parser, text layer with per-fragment coordinates, password support, canvas rendering and an explicit worker. One npm dependency; assets copied unmodified into `public/pdfjs/` so the strict CSP remains `default-src 'self'`. |
+| Browser built-in PDF viewer | Free | Browser | Cannot access text coordinates, control reading order, highlight arbitrary fragments or sync to our player. |
+| pdf-lib / pdf-parse-like utilities | Free (MIT) | Browser / build | Good for creating or extracting simple text, but no rendering, CMaps/fonts pipeline or full viewer; duplicating PDF.js's parser adds weight. |
+| Server-side PyMuPDF / GROBID / cloud document AI | Some free tiers exist, but require a server, account or quota; GROBID is heavy Java service | Remote | Violates static free hosting, privacy and zero-cost/no-account constraints. |
+| Tesseract.js OCR | Free, Apache-2.0 | Browser | Much larger model downloads and slower; OCR accuracy on two-column academic pages is imperfect. Out of scope for this iteration; scanned PDFs are honestly rejected and documented. |
+
+PDF.js `6.5.438` is used unmodified. The npm package declares Apache-2.0 and
+`engines: node >=22.13.0 || >=24` (the build/test toolchain runs Node 24), while the
+browser runtime is plain ES modules/WASM. `scripts/sync-pdfjs-assets.mjs` copies the
+worker, 169 CMaps, 16 standard fonts, ICC profile, JBIG2/OpenJPEG/QCMS decoders and their
+licence files from `node_modules/pdfjs-dist` into `public/pdfjs/` (199 files, ~3.53 MB),
+with `VERSION.txt` recording the exact version. No CDN or third-party request is made and
+no PDF.js code is modified.
+
+### 7.3 Reading-order engine
+
+`src/reader/paper.ts` is pure TypeScript (no DOM, no PDF.js) so it can be unit-tested
+directly in `tests/reader-plan.spec.ts` and reasoned about deterministically:
+
+1. **Lines**: positioned text fragments from PDF.js are grouped into visual lines by
+   page, baseline and font size; page headers/footers/page numbers are dropped; duplicate
+   fake-bold text layers are removed; hyphenated line breaks are joined.
+2. **Column detection**: body lines are examined for a consistent vertical whitespace
+   gutter near the middle of the page. Full-width lines (title, authors, spanning notes)
+   are recognised separately. A page is labelled `single` or `two-column`.
+3. **Reading order**: spanning header → left column top-to-bottom → right column
+   top-to-bottom → spanning footer, page by page. Lines from the PDF content stream are
+   never trusted for order: a test shuffles the fragment input and gets the identical plan.
+4. **Blocks and sections**: line geometry and text patterns classify title, authors,
+   headings (numbered or Abstract/Index Terms/etc.), paragraphs, equations (centred with
+   equation numbers), tables (captions/rows) and footnotes (smaller type near the bottom).
+   Inline headings such as `Abstract—` are split from their text; sections record heading
+   titles, pages and sentence ranges.
+5. **Continuation stitching**: a paragraph or sentence that ends mid-sentence in a left
+   column (or at the bottom of a page) is joined with its continuation at the top of the
+   next column/page without duplication. Tests cover sentences crossing both a column
+   gutter and a page boundary, including provenance rectangles on both.
+6. **Sentence units**: clean speech text is segmented into sentences (`Intl.Segmenter`
+   with clause fallback), while every unit keeps character-level provenance back to page
+   rectangles so the viewer can highlight all fragments of a cross-column sentence.
+
+### 7.4 Playback, viewer and persistence
+
+- **Shared voice**: the reader shares the studio's `NeuralClient` (one worker, one loaded
+  model) and device voices/prefs, but never plays simultaneously with the studio —
+  starting either side stops the other. Reader speed is 0.5×–3× (studio stays
+  0.5×–1.75×); neural speed uses `playbackRate`/`preservesPitch`, device speed is clamped
+  to the reader's 3× cap via `DeviceSpeakOptions.maxRate`.
+- **Sentence synthesis**: like the studio, neural mode synthesizes one sentence at a time
+  with next-unit prefetch, cache eviction (`evictBefore(current - 2)`), blob cleanup and
+  download progress shown in the reader.
+- **Viewer**: PDF.js renders the current page to a canvas; an SVG/HTML overlay draws the
+  active sentence rectangles, auto-scrolls to keep them in view, flips pages while
+  following, and supports manual page navigation, zoom 50 %–300 %, fit width and
+  click-to-read hit testing against the unit rectangles. Clicking a transcript entry,
+  outline section, Read-from-page button or spot on the page starts reading immediately.
+- **Persistence**: `voxara.reader.v1` stores only `{version, fileName, fingerprint,
+  unitIndex, page, zoom, speed, totalPages, totalUnits, updatedAt}`. The PDF bytes and
+  extracted text are never stored, uploaded or logged. The key is untouched until a paper
+  actually opens; errors, scanned PDFs and corrupt file inputs write nothing, and a
+  corrupt saved record is ignored. This is separate from the studio's 8-key
+  `voxara.prefs.v1` contract.
+- **Encrypted and broken files**: PDF.js `PasswordException` codes drive a local password
+  prompt (password never stored); empty, non-PDF, corrupt, truncated, password-protected
+  and scanned inputs get specific messages. Mixed PDFs with image-only pages disable
+  reading that page and explain why.
+
+### 7.5 Accepted limitations
+
+- No OCR: a PDF without a text layer is refused with an explanation; image-only pages in a
+  mixed document are listed but not readable.
+- Layout analysis is geometric and heuristic. Two-column articles, spanning headers,
+  footnotes, inline headings, equations, tables and cross-column/page sentences are
+  covered by tests, but three-or-more-column layouts, heavy floats, rotated text, unusual
+  math typesetting or missing `ToUnicode` maps may be ordered imperfectly. The transcript
+  and click-to-read overlay are the practical fallback.
+- PDFs up to 200 MB are accepted; very large documents still depend on device memory.
+- The reader UI is covered end-to-end in Chromium and its rendering/reading-order smoke is
+  run in Firefox (and the reader render smoke in WebKit on Windows, which does not need
+  audio). Real Safari audio remains unverified for the same reason as the studio.
+
+## 8. Hosting
 
 | Option | Verdict |
 | --- | --- |
-| **GitHub Pages (project site)** | **Chosen.** Free, HTTPS, custom 404 handling not needed, works with `base: '/voxara/'`, no server bills; 1 GB site limit is ample for the ~117 MB build. |
+| **GitHub Pages (project site)** | **Chosen.** Free, HTTPS, custom 404 handling not needed, works with `base: '/voxara/'`, no server bills; 1 GB site limit is ample for the ~121.5 MB build. |
 | Vercel / Netlify free tiers | Technically fine, but add an account/vendor dependency and bandwidth caps for no benefit over a static repo. |
 | Any static web server | Works as-is: the `dist/` folder is fully self-contained. |
 
 Deployment (gh-pages branch, `.nojekyll`, verification steps) is documented in
 [DEPLOYMENT.md](DEPLOYMENT.md).
 
-## 8. Sources
+## 9. Sources
 
 - Kokoro-82M ONNX model card — <https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX>
 - Kokoro-82M (hexgrad) — <https://huggingface.co/hexgrad/Kokoro-82M>
@@ -173,3 +271,6 @@ Deployment (gh-pages branch, `.nojekyll`, verification steps) is documented in
 - `Intl.Segmenter` — <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter>
 - HTMLMediaElement `preservesPitch` / `playbackRate` — <https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/preservesPitch>
 - UC Berkeley IT Accessibility (contrast guidance), WCAG 2.1 AA — <https://www.w3.org/TR/WCAG21/>
+- PDF.js — <https://mozilla.github.io/pdf.js/> · `pdfjs-dist` — <https://www.npmjs.com/package/pdfjs-dist>
+- PDF.js API (`getDocument`, text content, password exceptions, `Page.render`) — <https://mozilla.github.io/pdf.js/api/>
+- PDF.js licences for bundled CMaps, Foxit/Liberation fonts, ICC profile and WASM decoders — `public/pdfjs/` in this repository

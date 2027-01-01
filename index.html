@@ -58,7 +58,16 @@
       <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
       <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
       <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+      <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+      <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+      <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6"/></symbol>
+      <symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M19 20 9 12l10-8v16Z" fill="currentColor" stroke="none"/><path d="M5 19V5"/></symbol>
+      <symbol id="i-skip-forward" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8V4Z" fill="currentColor" stroke="none"/><path d="M19 5v14"/></symbol>
+      <symbol id="i-paragraph" viewBox="0 0 24 24"><path d="M13 4v16M17 4v16M19 4H9.5a4.5 4.5 0 0 0 0 9H13"/></symbol>
     </svg>
 
     <div class="bg-decor" aria-hidden="true">
@@ -94,6 +103,7 @@
 
         <nav class="main-nav" aria-label="Primary">
           <a href="#studio">Studio</a>
+          <a href="#reader">Paper reader</a>
           <a href="#cast">Cast &amp; voices</a>
           <a href="#trust">Privacy &amp; limits</a>
         </nav>
@@ -382,6 +392,317 @@
         </div>
       </section>
 
+      <!-- ============================== PAPER READER ============================== -->
+      <section id="reader" class="reader shell" aria-labelledby="reader-title">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Research paper reader</p>
+            <h2 id="reader-title">Hear a paper the way it was <em>written.</em></h2>
+          </div>
+          <p class="section-lead">
+            Open a PDF and Voxara reads the actual paper aloud — title, abstract, headings,
+            paragraphs, equations and tables — in human reading order. Two-column papers are read
+            down the left column, then the right, then on to the next page.
+          </p>
+        </div>
+
+        <div class="reader-card card" id="readerShell" data-state="empty" data-playback="idle">
+          <!-- Chooser -->
+          <div class="reader-drop" id="readerDrop">
+            <div class="reader-drop-art" aria-hidden="true">
+              <svg class="icon"><use href="#i-file-text"></use></svg>
+            </div>
+            <h3>Drop a research paper here</h3>
+            <p class="reader-drop-lead">
+              PDF only. Everything happens on this device — the file is never uploaded, stored,
+              or sent to a server.
+            </p>
+            <div class="reader-drop-actions">
+              <button class="btn btn-primary" id="readerChooseBtn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+                Choose a PDF
+              </button>
+              <input
+                class="sr-only"
+                type="file"
+                id="readerFile"
+                accept="application/pdf,.pdf"
+                aria-label="Choose a PDF paper"
+              />
+              <button class="btn btn-quiet" id="readerSampleTwo" type="button" data-reader-sample="two-column">
+                <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+                Try a two-column sample
+              </button>
+              <button class="btn btn-quiet" id="readerSampleSingle" type="button" data-reader-sample="single-column">
+                <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+                Try a single-column sample
+              </button>
+            </div>
+            <p class="reader-drop-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+              <span>
+                No OCR: scanned, image-only PDFs have no text layer, and Voxara says so honestly
+                instead of guessing. Only the paper’s name and your last reading position are
+                saved locally.
+              </span>
+            </p>
+          </div>
+
+          <!-- Loading -->
+          <div class="reader-stage-panel" id="readerLoading" hidden>
+            <div class="reader-spinner" aria-hidden="true"></div>
+            <h3 id="readerLoadingTitle">Opening your paper…</h3>
+            <p class="reader-panel-text" id="readerLoadingText">Reading the PDF’s text layer on this device.</p>
+          </div>
+
+          <!-- Password prompt -->
+          <div class="reader-stage-panel" id="readerLock" hidden>
+            <div class="reader-drop-art" aria-hidden="true"><svg class="icon"><use href="#i-lock"></use></svg></div>
+            <h3>This PDF is password-protected</h3>
+            <p class="reader-panel-text">
+              Enter the document’s open password. It stays in this tab and is never stored.
+            </p>
+            <form class="reader-password-form" id="readerPasswordForm" novalidate>
+              <label for="readerPasswordInput">PDF password</label>
+              <input
+                type="password"
+                id="readerPasswordInput"
+                name="reader-password"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="readerPasswordError"
+              />
+              <p class="reader-form-error" id="readerPasswordError" role="alert" hidden></p>
+              <div class="reader-panel-actions">
+                <button class="btn btn-primary" type="submit" id="readerPasswordSubmit">
+                  <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                  Unlock PDF
+                </button>
+                <button class="btn btn-quiet" type="button" id="readerLockCancel">Choose a different PDF</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Load error -->
+          <div class="reader-stage-panel" id="readerError" hidden role="alert">
+            <div class="reader-drop-art is-error" aria-hidden="true"><svg class="icon"><use href="#i-alert"></use></svg></div>
+            <h3 id="readerErrorTitle">That PDF couldn’t be opened</h3>
+            <p class="reader-panel-text" id="readerErrorDetail"></p>
+            <div class="reader-panel-actions">
+              <button class="btn btn-primary" id="readerErrorChoose" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+                Choose another PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Workspace -->
+          <div class="reader-workspace" id="readerWorkspace" hidden>
+            <div class="reader-topbar">
+              <div class="reader-file">
+                <span class="reader-file-icon" aria-hidden="true"><svg class="icon"><use href="#i-file-text"></use></svg></span>
+                <div class="reader-file-text">
+                  <h3 id="readerFileName">paper.pdf</h3>
+                  <p id="readerFileMeta">2 pages · two-column · 29 sentences · 398 words</p>
+                </div>
+              </div>
+              <div class="reader-topbar-right">
+                <div class="status-pill reader-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="readerStatusText" role="status" aria-live="polite">Ready</span>
+                </div>
+                <button class="btn btn-quiet btn-sm" id="readerChangePdf" type="button">
+                  <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+                  Open another
+                </button>
+              </div>
+            </div>
+
+            <p class="reader-notice" id="readerNotice" role="status" hidden></p>
+
+            <div class="reader-playback-error" id="readerPlaybackError" role="alert" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <div class="reader-playback-error-text">
+                <strong id="readerPlaybackErrorTitle">Playback stopped</strong>
+                <p id="readerPlaybackErrorDetail"></p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="readerPlaybackRetry" type="button">Try again</button>
+            </div>
+
+            <div class="reader-controls">
+              <div class="reader-transport" role="group" aria-label="Reader playback controls">
+                <button class="t-btn t-play" id="readerPlay" type="button" title="Play">
+                  <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+                  <span>Play</span>
+                </button>
+                <button class="t-btn" id="readerPause" type="button" title="Pause" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg>
+                  <span>Pause</span>
+                </button>
+                <button class="t-btn" id="readerResume" type="button" title="Resume" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-resume"></use></svg>
+                  <span>Resume</span>
+                </button>
+                <button class="t-btn" id="readerStop" type="button" title="Stop and rewind" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg>
+                  <span>Stop</span>
+                </button>
+                <button class="t-btn" id="readerRestart" type="button" title="Restart from the beginning" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-restart"></use></svg>
+                  <span>Restart</span>
+                </button>
+              </div>
+
+              <div class="reader-skips" role="group" aria-label="Move through the paper">
+                <button class="r-skip" id="readerPrevParagraph" type="button" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-paragraph"></use></svg>
+                  <span>Previous paragraph</span>
+                </button>
+                <button class="r-skip" id="readerPrevSentence" type="button" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-skip-back"></use></svg>
+                  <span>Previous sentence</span>
+                </button>
+                <button class="r-skip" id="readerNextSentence" type="button" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-skip-forward"></use></svg>
+                  <span>Next sentence</span>
+                </button>
+                <button class="r-skip" id="readerNextParagraph" type="button" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-paragraph"></use></svg>
+                  <span>Next paragraph</span>
+                </button>
+              </div>
+
+              <div class="reader-settings">
+                <div class="slider-field reader-speed">
+                  <div class="slider-head">
+                    <label for="readerSpeed">
+                      <svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg>
+                      Reading speed
+                    </label>
+                    <output id="readerSpeedValue" for="readerSpeed">1.0×</output>
+                  </div>
+                  <input
+                    type="range"
+                    id="readerSpeed"
+                    min="0.5"
+                    max="3"
+                    step="0.05"
+                    value="1"
+                    aria-describedby="readerSpeedHint"
+                  />
+                  <div class="range-ends" id="readerSpeedHint"><span>0.5× Calm</span><span>3× Fast</span></div>
+                </div>
+                <div class="reader-field">
+                  <label for="readerEngine">Voice engine</label>
+                  <div class="select-wrap">
+                    <select id="readerEngine">
+                      <option value="neural">Neural AI · on-device</option>
+                      <option value="device">Device voices · system</option>
+                    </select>
+                    <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                  </div>
+                </div>
+                <div class="reader-field">
+                  <label for="readerVoice">Reading voice</label>
+                  <div class="select-wrap">
+                    <select id="readerVoice"></select>
+                    <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                  </div>
+                </div>
+                <p class="reader-voice-hint" id="readerVoiceHint">
+                  Voices and volume are shared with the studio above.
+                </p>
+              </div>
+            </div>
+
+            <div class="reader-progress">
+              <div
+                class="progress-track"
+                id="readerProgressTrack"
+                role="progressbar"
+                aria-label="Paper reading progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <span class="progress-fill" id="readerProgressFill"></span>
+              </div>
+              <div class="progress-meta">
+                <span id="readerProgressText">Sentence 1 of 29</span>
+                <span id="readerProgressPercent" class="tabular">0%</span>
+              </div>
+            </div>
+
+            <div class="reader-body">
+              <div class="reader-viewer-col">
+                <div class="reader-viewer-bar" role="group" aria-label="PDF viewer controls">
+                  <div class="reader-viewer-group">
+                    <button class="r-icon-btn" id="readerPrevPage" type="button" aria-label="Previous page" title="Previous page">
+                      <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+                    </button>
+                    <span class="reader-page-label" id="readerPageLabel" aria-live="polite">Page 1 of 2</span>
+                    <button class="r-icon-btn" id="readerNextPage" type="button" aria-label="Next page" title="Next page">
+                      <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                    </button>
+                  </div>
+                  <div class="reader-viewer-group">
+                    <button class="r-icon-btn" id="readerZoomOut" type="button" aria-label="Zoom out" title="Zoom out">
+                      <svg class="icon" aria-hidden="true"><use href="#i-zoom-out"></use></svg>
+                    </button>
+                    <span class="reader-zoom-label tabular" id="readerZoomLabel">100%</span>
+                    <button class="r-icon-btn" id="readerZoomIn" type="button" aria-label="Zoom in" title="Zoom in">
+                      <svg class="icon" aria-hidden="true"><use href="#i-zoom-in"></use></svg>
+                    </button>
+                    <button class="btn btn-quiet btn-sm" id="readerZoomReset" type="button" title="Reset zoom to fit width">
+                      Fit width
+                    </button>
+                  </div>
+                  <div class="reader-viewer-group reader-viewer-read">
+                    <label class="reader-follow" for="readerFollow">
+                      <input type="checkbox" id="readerFollow" checked />
+                      <span>Follow along</span>
+                    </label>
+                    <button class="btn btn-primary btn-sm" id="readerReadPage" type="button">
+                      <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+                      <span id="readerReadPageLabel">Read from page 1</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="reader-viewport" id="readerViewport" tabindex="0" aria-label="PDF page viewer">
+                  <div class="reader-page-wrap" id="readerPageWrap">
+                    <canvas id="readerCanvas" class="reader-canvas" aria-label="Current PDF page"></canvas>
+                    <div class="reader-overlay" id="readerOverlay" aria-hidden="true"></div>
+                    <div class="reader-page-note" id="readerPageNote" hidden></div>
+                  </div>
+                </div>
+                <p class="reader-viewer-hint">
+                  <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                  <span>Click any sentence or paragraph on the page to start reading from there.</span>
+                </p>
+              </div>
+
+              <aside class="reader-side" aria-label="Paper outline and transcript">
+                <div class="reader-side-block">
+                  <div class="reader-side-head">
+                    <h3>Outline</h3>
+                    <span id="readerSectionCount">Sections</span>
+                  </div>
+                  <div class="reader-outline" id="readerOutline"></div>
+                </div>
+                <div class="reader-side-block reader-side-transcript">
+                  <div class="reader-side-head">
+                    <h3>Transcript</h3>
+                    <span id="readerUnitCount">Sentences</span>
+                  </div>
+                  <div class="reader-transcript" id="readerTranscript" tabindex="0" aria-label="Reading order transcript"></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ============================== CAST ============================== -->
       <section id="cast" class="cast shell" aria-labelledby="cast-title">
         <div class="section-head">
@@ -472,9 +793,10 @@
             <span class="trust-icon tint-mint"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
             <h3>Private by architecture</h3>
             <p>
-              There is no backend to store your script. Text stays in this tab, generated audio
-              lives briefly in memory, and only harmless preferences (theme, avatar, voice, speed,
-              volume) are saved locally. No cookies, no analytics, no accounts.
+              There is no backend to store your script or papers. Text and PDF files stay in this
+              tab, generated audio lives briefly in memory, and only harmless preferences (theme,
+              avatar, voice, speed, volume) plus a paper’s name and last reading position are saved
+              locally. No cookies, no analytics, no accounts.
             </p>
           </article>
           <article class="trust-card card">
@@ -530,6 +852,20 @@
               neural engine requires WebAssembly. Device mode uses the Web Speech API, whose voices
               and pause behavior vary by browser.
             </li>
+            <li>
+              <strong>Paper reader: no OCR, and layout is heuristic.</strong> Voxara reads a PDF’s
+              real text layer on this device — scanned or image-only PDFs have nothing to read and
+              are refused honestly. Reading order is reconstructed from layout geometry; unusual
+              multi-column or floated layouts may need the transcript or click-to-read to pick the
+              right starting sentence. PDFs up to 200 MB are supported, and passwords are used only
+              in memory.
+            </li>
+            <li>
+              <strong>PDFs never leave your device.</strong> Only the paper’s file name, a
+              fingerprint, and your last sentence/page/zoom/speed are stored locally
+              (<code>voxara.reader.v1</code>) so you can resume later. The PDF bytes and extracted
+              text are never uploaded or saved, and nothing is stored until a PDF is opened.
+            </li>
           </ul>
         </div>
       </section>
@@ -553,8 +889,8 @@
             <span class="brand-name">Voxara</span>
           </a>
           <p>
-            Open-source AI speaking avatar. Built with Kokoro-82M, kokoro-js, ONNX Runtime Web,
-            and the Web Speech API.
+            Open-source AI speaking avatar and paper reader. Built with Kokoro-82M, kokoro-js,
+            ONNX Runtime Web, PDF.js, and the Web Speech API.
           </p>
         </div>
         <nav class="footer-links" aria-label="Project links">

@@ -35,6 +35,7 @@ import {
 } from './device';
 import { StageVisualizer } from './visualizer';
 import { AvatarRig } from './rig';
+import { initReader, type ReaderController } from './reader/ui';
 
 /* ==========================================================================
  * Small helpers
@@ -261,6 +262,7 @@ let lastTotalText = '';
 
 const neural = new NeuralClient(BASE_URL);
 const devicePlayer = new DevicePlayer();
+let reader: ReaderController | null = null;
 const highlights = new HighlightController(scriptInput, highlightLayer);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const visualizer = new StageVisualizer(waveCanvas, stage, reducedMotion);
@@ -738,13 +740,16 @@ function selectVoice(id: string): void {
   syncVoicePicker();
   updateVoiceBadge();
 
-  if (!active || active.engine !== 'neural') return;
-  if (state === 'playing' || state === 'paused') {
-    applyNeuralVoiceChange(active);
-    showToast(`${voice.name} takes over from the next sentence.`, 'info');
-  } else if (state === 'loading' || state === 'generating') {
-    applyNeuralVoiceChange(active);
+  if (active && active.engine === 'neural') {
+    if (state === 'playing' || state === 'paused') {
+      applyNeuralVoiceChange(active);
+      showToast(`${voice.name} takes over from the next sentence.`, 'info');
+    } else if (state === 'loading' || state === 'generating') {
+      applyNeuralVoiceChange(active);
+    }
   }
+  // The reader shares the voice/Voice library with the studio.
+  reader?.onStudioVoiceChanged();
 }
 
 function setFilter(next: Preferences['filter']): void {
@@ -793,6 +798,7 @@ function setEngine(next: EngineKind): void {
   savePrefs();
   syncEngineRadios();
   applyEngineUi();
+  reader?.onStudioEngineChanged();
   if (engine === 'device') void refreshDeviceVoices();
 }
 
@@ -838,6 +844,7 @@ function renderDeviceVoices(): void {
     if (deviceVoiceSel) deviceVoiceSelect.value = deviceVoiceKey(deviceVoiceSel);
   }
   updateVoiceBadge();
+  reader?.syncFromStudio();
 }
 
 function onVoicesChanged(): void {
@@ -877,6 +884,7 @@ function onDeviceVoiceSelect(): void {
   savedDeviceVoiceKey = deviceVoiceKey(match);
   savePrefs();
   updateVoiceBadge();
+  reader?.syncFromStudio();
 }
 
 /* ==========================================================================
@@ -1009,6 +1017,7 @@ function onVolumeInput(): void {
   savePrefs();
   applyAudioSettings();
   devicePlayer.setVolume(volume / 100);
+  reader?.onStudioVolumeChanged();
 }
 
 /* ==========================================================================
@@ -1621,6 +1630,8 @@ function startPlayback(): void {
     return;
   }
 
+  // Only one voice can speak at a time: the studio takes over from the reader.
+  reader?.stopForStudio();
   if (active) stopPlayback();
   audioClaimed = false;
 
@@ -1779,6 +1790,7 @@ function finishPlayback(session: Session): void {
  * ========================================================================== */
 
 neural.onProgress = (progress) => {
+  reader?.notifyNeuralProgress(progress);
   if (state !== 'loading' || !active || active.engine !== 'neural') return;
   setLoaderProgress(progress.percent);
   if (progress.total > 0) {
@@ -1792,9 +1804,11 @@ neural.onProgress = (progress) => {
 };
 
 neural.onSynthesizing = () => {
+  // The model is loaded whenever synthesis starts, even if the reader asked for it.
+  modelReady = true;
+  reader?.notifyNeuralSynthesizing();
   const session = active;
   if (!session || session.engine !== 'neural') return;
-  modelReady = true;
   if (state === 'loading') {
     hideLoader();
     setState('generating');
@@ -1895,7 +1909,9 @@ function onFallback(): void {
 function onKeyDown(event: KeyboardEvent): void {
   if (event.isComposing) return;
   if (event.key === 'Escape') {
-    if (state !== 'idle') {
+    if (reader?.handleEscape()) {
+      event.preventDefault();
+    } else if (state !== 'idle') {
       event.preventDefault();
       stopPlayback();
     } else if (!toast.hidden) {
@@ -1905,6 +1921,12 @@ function onKeyDown(event: KeyboardEvent): void {
   }
   if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key === 'Enter') {
     event.preventDefault();
+    // Keyboard focus decides which player the shortcut controls.
+    const target = event.target instanceof Node ? event.target : null;
+    if (reader && (reader.containsNode(target) || reader.isActive())) {
+      reader.toggleKeyboardPlayback();
+      return;
+    }
     if (state === 'idle' || state === 'error') startPlayback();
     else if (state === 'playing') pausePlayback();
     else if (state === 'paused') void resumePlayback();
@@ -1949,6 +1971,7 @@ function wireEvents(): void {
 
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('pagehide', () => {
+    reader?.dispose();
     neural.dispose();
     devicePlayer.cancel();
   });
@@ -1982,6 +2005,41 @@ function init(): void {
   resetPlaybackUi();
   updateEditorMeta();
   forceProgressUi(0, 0, estimateListenSeconds(scriptInput.value, speed));
+
+  reader = initReader({
+    getEngine: () => engine,
+    getVoiceId: () => voiceId,
+    getVolume: () => volume / 100,
+    getDeviceVoice: () => currentDeviceVoice(),
+    isDeviceSpeechSupported: () => isSpeechSupported(),
+    isModelReady: () => modelReady,
+    generateNeural: (text, voice) => neural.generate(text, voice),
+    cancelNeural: () => neural.cancelPending(),
+    stopStudio: () => {
+      if (state !== 'idle' || active) stopPlayback();
+    },
+    devicePlayer,
+    getDeviceVoices: () =>
+      deviceVoices.map((voice) => ({ key: deviceVoiceKey(voice), label: deviceVoiceLabel(voice) })),
+    getDeviceVoiceKey: () => {
+      const selected = currentDeviceVoice();
+      return selected ? deviceVoiceKey(selected) : '';
+    },
+    setEngine: (next) => setEngine(next),
+    setVoice: (id) => selectVoice(id),
+    setDeviceVoice: (key) => {
+      const match = deviceVoices.find((voice) => deviceVoiceKey(voice) === key) ?? null;
+      if (!match) return;
+      deviceVoiceSel = match;
+      savedDeviceVoiceKey = deviceVoiceKey(match);
+      savePrefs();
+      updateVoiceBadge();
+      for (const option of Array.from(deviceVoiceSelect.options)) {
+        if (option.value === key) deviceVoiceSelect.value = key;
+      }
+    },
+    showToast: (message, kind) => showToast(message, kind ?? 'success'),
+  });
 
   if (engine === 'device') void refreshDeviceVoices();
 

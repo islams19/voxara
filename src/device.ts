@@ -92,6 +92,11 @@ export interface DeviceSpeakOptions {
   voice: SpeechSynthesisVoice | null;
   rate: number;
   volume: number;
+  /**
+   * Upper clamp for the utterance rate. The studio keeps the default (2×),
+   * while the paper reader offers up to 3×. Engines may clamp further.
+   */
+  maxRate?: number;
 }
 
 export interface DeviceSpeakCallbacks {
@@ -133,7 +138,7 @@ export class DevicePlayer {
       utterance.voice = options.voice;
       utterance.lang = options.voice.lang || 'en-US';
     }
-    utterance.rate = clamp(options.rate, 0.5, 2);
+    utterance.rate = clamp(options.rate, 0.5, Math.max(0.5, options.maxRate ?? 2));
     utterance.volume = clamp(options.volume, 0, 1);
     utterance.pitch = 1;
 
@@ -166,6 +171,9 @@ export class DevicePlayer {
     };
 
     try {
+      // A previous pause may still be in effect if another caller cancelled
+      // while the engine was paused; make sure the new utterance can start.
+      if (this.synth.paused) this.synth.resume();
       this.synth.speak(utterance);
     } catch {
       if (token === this.token) {
@@ -211,6 +219,9 @@ export class DevicePlayer {
     if (!this.synth) return;
     try {
       this.synth.cancel();
+      // Some engines stay paused after cancel(); leave the synthesiser ready
+      // for the next Play instead of letting it start in a paused state.
+      if (this.synth.paused) this.synth.resume();
     } catch {
       /* ignore */
     }

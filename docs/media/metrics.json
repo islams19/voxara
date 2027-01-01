@@ -1,46 +1,47 @@
 {
   "load": {
-    "domContentLoaded": 111,
-    "load": 160,
+    "domContentLoaded": 119,
+    "load": 167,
+    "htmlGzipBytes": 11780,
     "resources": [
       {
         "path": "/voxara/theme-init.js",
         "transfer": 894,
         "decoded": 594,
-        "ms": 6
-      },
-      {
-        "path": "/voxara/assets/index-CrvulNif.js",
-        "transfer": 24404,
-        "decoded": 71597,
         "ms": 5
       },
       {
-        "path": "/voxara/assets/index-Cm3_VG-s.css",
-        "transfer": 13137,
-        "decoded": 47501,
-        "ms": 4
+        "path": "/voxara/assets/index-BcsL1qr8.js",
+        "transfer": 42540,
+        "decoded": 132299,
+        "ms": 5
+      },
+      {
+        "path": "/voxara/assets/index-D1WP6B30.css",
+        "transfer": 15306,
+        "decoded": 61096,
+        "ms": 3
       },
       {
         "path": "/voxara/assets/manrope-latin-wght-normal-DJf-PKTH.woff2",
         "transfer": 23888,
         "decoded": 23588,
-        "ms": 88
+        "ms": 94
       },
       {
         "path": "/voxara/assets/instrument-serif-latin-400-italic-CuPPmNT2.woff2",
         "transfer": 21828,
         "decoded": 21528,
-        "ms": 88
+        "ms": 94
       },
       {
         "path": "/voxara/assets/manrope-extra-wght-normal-3zZWPSWo.woff2",
         "transfer": 6168,
         "decoded": 5868,
-        "ms": 88
+        "ms": 93
       }
     ],
-    "totalTransfer": 90319
+    "totalTransfer": 110624
   },
   "firstPlayMs": 12297
 }

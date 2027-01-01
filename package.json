@@ -16,6 +16,8 @@
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "tsc --noEmit",
     "fetch-assets": "node scripts/fetch-assets.mjs",
+    "sync-pdfjs": "node scripts/sync-pdfjs-assets.mjs",
+    "fixtures": "node scripts/make-reader-fixtures.mjs",
     "test:e2e": "playwright test",
     "test": "playwright test"
   },
@@ -23,7 +25,8 @@
     "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource/instrument-serif": "^6.0.0",
     "@huggingface/transformers": "3.8.1",
-    "kokoro-js": "1.2.1"
+    "kokoro-js": "1.2.1",
+    "pdfjs-dist": "6.5.438"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

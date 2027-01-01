@@ -236,7 +236,7 @@ test('first play downloads the model from this site, then speaks with lip-sync, 
 });
 
 test('pause freezes playback and resume continues; Ctrl+Enter toggles', async () => {
-  test.setTimeout(150_000);
+  test.setTimeout(240_000);
   // Use one deliberately long sentence so the whole pause/resume sequence fits
   // inside a single chunk even when software synthesis is slow to prefetch.
   if ((await stageState(page)) !== 'idle') {
@@ -248,7 +248,7 @@ test('pause freezes playback and resume continues; Ctrl+Enter toggles', async ()
   await setScript(page, longSentence);
   await blurActive(page);
   await page.locator('#playBtn').click();
-  await waitForPlaying(page, 60_000);
+  await waitForPlaying(page, 120_000);
   await expect(page.locator('#chunkStatus')).toHaveText('Sentence 1 of 1');
   await expect(page.locator('#timeTotal')).not.toHaveText('0:00');
 

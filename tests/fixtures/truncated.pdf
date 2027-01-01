@@ -1,0 +1,58 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [9 0 R 11 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+8 0 obj
+<< /Length 3208 >>
+stream
+BT /bold 17 Tf 1 0 0 1 140.25 722 Tm (Two-Column Reading Order: A Field Guide) Tj ET
+BT /regular 11 Tf 1 0 0 1 192.15 692 Tm (Alan Turing, Emmy Noether, and Claude Shannon) Tj ET
+BT /regular 9.5 Tf 1 0 0 1 227.34 677 Tm (Institute for Document Understanding) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 646 Tm (Abstract\227Two-column papers must be read in the correct human order so) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 632 Tm (that listeners never hear a sentence out of place. We describe a simple) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 618 Tm (geometric method that finds the central gutter and reads the left column) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 604 Tm (from top to bottom before moving on to the right column of the page.) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 590 Tm (Index Terms\227Layout analysis, two-column reading, accessibility.) Tj ET
+BT /bold 10 Tf 1 0 0 1 52 546 Tm (I. INTRODUCTION) Tj ET
+BT /regular 10 Tf 1 0 0 1 64 528 Tm (Two-column papers wrap each paragraph at) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 514 Tm (the bottom of the left column and pick it) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 500 Tm (up at the top of the right column. Reading) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 486 Tm (every visual row left to right would mix) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 472 Tm (the two columns and produce nonsense.) Tj ET
+BT /regular 10 Tf 1 0 0 1 64 452 Tm (The left column may hold several distinct) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 438 Tm (paragraphs, and each one should end) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 424 Tm (exactly where the author ended it.) Tj ET
+BT /regular 10 Tf 1 0 0 1 64 404 Tm (Good reading order follows the author\222s) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 390 Tm (eye: first all of the left column, then) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 376 Tm (all of the right column, then the next) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 362 Tm (page. This sentence crosses the column) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 348 Tm (break and is finished at the top of the) Tj ET
+BT /regular 8.5 Tf 1 0 0 1 52 68 Tm (* Left-column footnote: read after the column.) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 546 Tm (right column without losing a single word.) Tj ET
+BT /regular 10 Tf 1 0 0 1 328 528 Tm (Each column is read from top to bottom before) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 514 Tm (moving to the next. Paragraphs and sentences) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 500 Tm (may continue across the column break, and) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 486 Tm (the reading plan must keep them together.) Tj ET
+BT /regular 10 Tf 1 0 0 1 328 466 Tm (The central gutter is the empty vertical band) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 452 Tm (between the columns. Detecting it reliably) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 438 Tm (is the first step toward a correct order.) Tj ET
+BT /regular 10 Tf 1

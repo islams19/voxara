@@ -19,20 +19,31 @@ under that prefix. To host at a domain root instead, change `base` to `'/'` and 
 ```bash
 npm ci
 npm run fetch-assets   # optional: assets are committed; verifies sizes if missing
+npm run sync-pdfjs     # optional: copies PDF.js runtime files if public/pdfjs/ is missing
 npm run build          # tsc --noEmit && vite build  →  dist/
 ```
 
-`dist/` after a build (~117 MB, 32 files):
+`dist/` after a build (~121.5 MB, 235 files):
 
 ```text
 dist/
 ├─ index.html              # includes the production CSP <meta>
 ├─ theme-init.js           # pre-paint theme bootstrap
 ├─ favicon.svg
-├─ assets/                 # index-*.js (~70 KB), index-*.css (~46 KB), fonts, tts.worker-*.js (~2.2 MB)
+├─ og-image.png            # social preview
+├─ assets/                 # index-*.js (~132 KB), index-*.css (~61 KB), fonts,
+│                          # tts.worker-*.js (~2.2 MB), lazy pdf-*.js (~444 KB)
 ├─ models/kokoro/          # config.json, tokenizer*.json, onnx/model_quantized.onnx (88 MB), voices/*.bin ×12
-└─ ort/                    # ort-wasm-simd-threaded.jsep.mjs + .wasm
+├─ ort/                    # ort-wasm-simd-threaded.jsep.mjs + .wasm
+├─ pdfjs/                  # self-hosted PDF.js 6.5.438: pdf.worker.min.mjs, cmaps/ (169),
+│                          # standard_fonts/ (16), iccs/ (2), wasm/ (9), licence files, VERSION.txt
+└─ samples/                # sample-two-column.pdf, sample-single-column.pdf
 ```
+
+The PDF.js code itself is split into a lazy `assets/pdf-*.js` chunk that is only imported
+when a PDF is opened; the initial studio page load never requests `pdfjs/` or `samples/`
+(asserted by tests). `scripts/sync-pdfjs-assets.mjs` recreates `public/pdfjs/` from
+`node_modules/pdfjs-dist` whenever the dependency is upgraded (`npm run sync-pdfjs`).
 
 The build deliberately:
 
@@ -113,24 +124,38 @@ After changing source on `main`: `npm run build`, repeat step 2 above to refresh
 curl -I https://islams19.github.io/voxara/
 curl -I https://islams19.github.io/voxara/models/kokoro/onnx/model_quantized.onnx
 curl -I https://islams19.github.io/voxara/ort/ort-wasm-simd-threaded.jsep.wasm
+curl -I https://islams19.github.io/voxara/pdfjs/pdf.worker.min.mjs
+curl -I https://islams19.github.io/voxara/pdfjs/VERSION.txt
+curl -I https://islams19.github.io/voxara/samples/sample-two-column.pdf
 
 # Full cross-browser smoke test against production (real model download + speech)
 npx playwright install chromium firefox webkit
 VOXARA_URL=https://islams19.github.io/voxara/ npx playwright test tests/smoke.spec.ts
 ```
 
-The smoke test drives the live site in Chromium, Firefox and WebKit: it waits for the real
-Kokoro model to load from the deployed host, verifies audio playback, lip-sync movement,
-word highlighting and progress, lets the sentence finish naturally, confirms audio buffers
-are released, and asserts that only same-origin requests were made.
+The smoke test drives the live site in Chromium, Firefox and WebKit. Its first test waits
+for the real Kokoro model to load from the deployed host, verifies audio playback,
+lip-sync movement, word highlighting and progress, lets the sentence finish naturally,
+confirms audio buffers are released, and asserts that only same-origin requests were made.
+The second test (no audio required) opens the bundled two-column sample in the reader,
+checks reading order, canvas rendering, sentence highlighting, page navigation, and that
+the PDF.js worker is loaded from the same origin with no CSP violations or console errors.
 
 ## Operational notes
 
 - **Bandwidth.** Each new visitor downloads ~110 MB once on first neural play (88 MB
   model + 21 MB ONNX Runtime Web + ~0.5 MB voice), cached afterwards by the browser.
-  GitHub Pages' soft limit is 100 GB/month; that is roughly 900 first-time visitors per
-  month (plus cached repeat visits) before the soft limit could matter. Device voices use
-  no download at all. Nothing in the architecture depends on a paid plan.
+  The reader adds ~3.53 MB of self-hosted PDF.js assets, fetched only when a PDF is opened
+  (plus ~444 KB for the lazy PDF code chunk). GitHub Pages' soft limit is 100 GB/month;
+  that is roughly 900 first-time neural visitors per month (plus cached repeat visits)
+  before the soft limit could matter. Device voices and the reader do not download the
+  model until neural playback is started. Nothing in the architecture depends on a paid
+  plan.
+- **PDF.js assets.** `public/pdfjs/` is generated from the exact `pdfjs-dist` version in
+  `package.json`; do not hand-edit it. After upgrading `pdfjs-dist`, run
+  `npm run sync-pdfjs`, rebuild, and re-run the reader tests (the smoke test checks the
+  worker path and same-origin rules). The bundled licence files must stay in place; see
+  `THIRD_PARTY_NOTICES.md`.
 - **Large files.** `public/models/kokoro/onnx/model_quantized.onnx` is ~92.4 MB, under
   GitHub's 100 MB per-file hard limit (GitHub shows a "large file" warning on push, which
   is expected).

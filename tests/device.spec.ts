@@ -129,8 +129,9 @@ test.describe('Device voices (Web Speech API, stubbed engine)', () => {
     // Restart cancels the current utterance and starts from sentence one again.
     const beforeRestart = await fakeState(page);
     await page.locator('#restartBtn').click();
-    await waitForState(page, 'generating', 1500);
-    await waitForState(page, 'playing', 3000);
+    // 'generating' for device voices can be a sub-frame state before onstart,
+    // so wait for the playing state that follows the synchronous restart.
+    await waitForState(page, 'playing', 5000);
     const afterRestart = await fakeState(page);
     expect(afterRestart.cancels).toBeGreaterThan(beforeRestart.cancels);
     await expect(page.locator('#stageCaption')).toHaveText(first);

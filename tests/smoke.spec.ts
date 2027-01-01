@@ -104,3 +104,70 @@ test('loads, downloads the local model and speaks a sentence with lip-sync and c
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);
 });
+
+test('reader opens the bundled two-column sample, renders it and follows reading order', async ({ page }) => {
+  test.setTimeout(120_000);
+  const requests: string[] = [];
+  const consoleErrors: string[] = [];
+  const pageErrors: string[] = [];
+  const cspViolations: string[] = [];
+  page.on('request', (request) => requests.push(request.url()));
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') consoleErrors.push(message.text());
+  });
+  await page.addInitScript(() => {
+    const list: string[] = [];
+    (window as unknown as { __smokeCsp: string[] }).__smokeCsp = list;
+    document.addEventListener('securitypolicyviolation', (event) => {
+      list.push(`${event.violatedDirective} ${event.blockedURI}`);
+    });
+  });
+
+  await page.goto('./');
+  const origin = new URL(page.url()).origin;
+  await expect(page.locator('#readerShell')).toHaveAttribute('data-state', 'empty');
+  // No PDF runtime or sample is fetched until the reader is used.
+  expect(requests.some((url) => /\/(pdfjs|samples|models|ort)\//.test(url))).toBe(false);
+
+  await page.locator('#readerSampleTwo').click();
+  await expect(page.locator('#readerShell')).toHaveAttribute('data-state', 'workspace');
+  await expect(page.locator('#readerFileName')).toHaveText('Voxara sample — two-column paper.pdf');
+  await expect(page.locator('#readerFileMeta')).toHaveText('2 pages · two-column · 29 sentences · 398 words');
+  await expect(page.locator('#readerShell')).toHaveAttribute('data-page-rendering', 'false');
+  await expect(page.locator('#readerTranscript .reader-unit')).toHaveCount(29);
+
+  // Reading order: title first, the sentence that crosses the column gutter is one unit.
+  const units = await page.locator('#readerTranscript .reader-unit-text').allTextContents();
+  expect(units[0]).toBe('Two-Column Reading Order: A Field Guide');
+  expect(units).toContain(
+    'This sentence crosses the column break and is finished at the top of the right column without losing a single word.',
+  );
+  expect(await page.locator('#readerOutline .reader-section').count()).toBe(4);
+
+  // The PDF was drawn to the canvas and the active sentence is highlighted.
+  const darkPixels = await page.evaluate(() => {
+    const canvas = document.getElementById('readerCanvas') as HTMLCanvasElement;
+    const data = (canvas.getContext('2d') as CanvasRenderingContext2D).getImageData(0, 0, canvas.width, canvas.height).data;
+    let dark = 0;
+    for (let i = 0; i < data.length; i += 4) if (data[i] < 90 && data[i + 1] < 90 && data[i + 2] < 90) dark += 1;
+    return dark;
+  });
+  expect(darkPixels).toBeGreaterThan(500);
+  await expect(page.locator('#readerOverlay .reader-hl').first()).toBeVisible();
+
+  // Manual page navigation renders page 2 and updates the read-from-page action.
+  await page.locator('#readerNextPage').click();
+  await expect(page.locator('#readerPageLabel')).toHaveText('Page 2 of 2');
+  await expect(page.locator('#readerShell')).toHaveAttribute('data-page-rendering', 'false');
+  await expect(page.locator('#readerReadPageLabel')).toHaveText('Read from page 2');
+
+  // PDF.js worker and fonts are served from this same site; nothing is uploaded.
+  expect(requests.some((url) => url.endsWith('/pdfjs/pdf.worker.min.mjs'))).toBe(true);
+  const external = requests.filter((u) => /^https?:/i.test(u) && new URL(u).origin !== origin);
+  expect(external, 'no third-party requests allowed').toEqual([]);
+  cspViolations.push(...(await page.evaluate(() => (window as unknown as { __smokeCsp: string[] }).__smokeCsp)));
+  expect(cspViolations).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+  expect(pageErrors).toEqual([]);
+});

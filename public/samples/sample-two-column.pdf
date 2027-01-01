@@ -1,0 +1,113 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [9 0 R 11 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+8 0 obj
+<< /Length 3208 >>
+stream
+BT /bold 17 Tf 1 0 0 1 140.25 722 Tm (Two-Column Reading Order: A Field Guide) Tj ET
+BT /regular 11 Tf 1 0 0 1 192.15 692 Tm (Alan Turing, Emmy Noether, and Claude Shannon) Tj ET
+BT /regular 9.5 Tf 1 0 0 1 227.34 677 Tm (Institute for Document Understanding) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 646 Tm (Abstract\227Two-column papers must be read in the correct human order so) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 632 Tm (that listeners never hear a sentence out of place. We describe a simple) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 618 Tm (geometric method that finds the central gutter and reads the left column) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 604 Tm (from top to bottom before moving on to the right column of the page.) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 590 Tm (Index Terms\227Layout analysis, two-column reading, accessibility.) Tj ET
+BT /bold 10 Tf 1 0 0 1 52 546 Tm (I. INTRODUCTION) Tj ET
+BT /regular 10 Tf 1 0 0 1 64 528 Tm (Two-column papers wrap each paragraph at) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 514 Tm (the bottom of the left column and pick it) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 500 Tm (up at the top of the right column. Reading) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 486 Tm (every visual row left to right would mix) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 472 Tm (the two columns and produce nonsense.) Tj ET
+BT /regular 10 Tf 1 0 0 1 64 452 Tm (The left column may hold several distinct) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 438 Tm (paragraphs, and each one should end) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 424 Tm (exactly where the author ended it.) Tj ET
+BT /regular 10 Tf 1 0 0 1 64 404 Tm (Good reading order follows the author\222s) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 390 Tm (eye: first all of the left column, then) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 376 Tm (all of the right column, then the next) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 362 Tm (page. This sentence crosses the column) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 348 Tm (break and is finished at the top of the) Tj ET
+BT /regular 8.5 Tf 1 0 0 1 52 68 Tm (* Left-column footnote: read after the column.) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 546 Tm (right column without losing a single word.) Tj ET
+BT /regular 10 Tf 1 0 0 1 328 528 Tm (Each column is read from top to bottom before) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 514 Tm (moving to the next. Paragraphs and sentences) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 500 Tm (may continue across the column break, and) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 486 Tm (the reading plan must keep them together.) Tj ET
+BT /regular 10 Tf 1 0 0 1 328 466 Tm (The central gutter is the empty vertical band) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 452 Tm (between the columns. Detecting it reliably) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 438 Tm (is the first step toward a correct order.) Tj ET
+BT /regular 10 Tf 1 0 0 1 328 418 Tm (Headings, equations, and footnotes each have) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 404 Tm (their own role in the structure of a paper,) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 390 Tm (and a paragraph may run past the bottom of) Tj ET
+BT /regular 8.5 Tf 1 0 0 1 176 42 Tm (\206 Spanning footnote: both columns finish before this line.) Tj ET
+BT /regular 9 Tf 1 0 0 1 303.93 22 Tm (1) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /regular 3 0 R /bold 4 0 R /italic 5 0 R /sans 6 0 R /sansBold 7 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 1597 >>
+stream
+BT /regular 10 Tf 1 0 0 1 52 720 Tm (the page and continue at the top of the next) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 706 Tm (page with lower-case text, exactly as this) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 692 Tm (line does, keeping the sentence unbroken.) Tj ET
+BT /bold 10 Tf 1 0 0 1 52 670 Tm (II. RELATED WORK) Tj ET
+BT /regular 10 Tf 1 0 0 1 64 652 Tm (Earlier systems read PDF text in raw stream) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 638 Tm (order, which often differs from the order a) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 624 Tm (person would read. Geometry-based layout) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 610 Tm (analysis fixes this by clustering fragments) Tj ET
+BT /regular 10 Tf 1 0 0 1 52 596 Tm (into lines and columns before speaking.) Tj ET
+BT /regular 10 Tf 1 0 0 1 328 720 Tm (Right columns on later pages start at the top) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 706 Tm (of the column and are read after the left.) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 692 Tm (Nothing from the left column is repeated, and) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 678 Tm (no sentence is skipped along the way.) Tj ET
+BT /regular 10 Tf 1 0 0 1 328 658 Tm (The method is simple, deterministic, and runs) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 644 Tm (entirely inside the browser on this device.) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 630 Tm (No page is ever sent to a remote server, and) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 616 Tm (only lightweight reading position metadata is) Tj ET
+BT /regular 10 Tf 1 0 0 1 316 602 Tm (kept in local storage between visits.) Tj ET
+BT /regular 9 Tf 1 0 0 1 303.93 22 Tm (2) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /regular 3 0 R /bold 4 0 R /italic 5 0 R /sans 6 0 R /sansBold 7 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000128 00000 n 
+0000000227 00000 n 
+0000000325 00000 n 
+0000000425 00000 n 
+0000000522 00000 n 
+0000000624 00000 n 
+0000003884 00000 n 
+0000004069 00000 n 
+0000005719 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /ID [<dd73cd49799f89b23935a755ff5a9490><dd73cd49799f89b23935a755ff5a9490>] >>
+startxref
+5906
+%%EOF
