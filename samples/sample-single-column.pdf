@@ -1,0 +1,108 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [9 0 R 11 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+8 0 obj
+<< /Length 2352 >>
+stream
+BT /bold 18 Tf 1 0 0 1 139.5 710 Tm (Reading Order in Scientific Documents) Tj ET
+BT /regular 11 Tf 1 0 0 1 232.63 680 Tm (Ada Lovelace and Grace Hopper) Tj ET
+BT /regular 10 Tf 1 0 0 1 246.2 665 Tm (Voxara Research Laboratory) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 628 Tm (Abstract\227This paper studies how people move through) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 614 Tm (research papers. We present a deterministic method that) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 600 Tm (reconstructs reading order from positional text alone.) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 586 Tm (The method works fully on-device and needs no network.) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 572 Tm (Index Terms\227Document layout, reading order, accessibility.) Tj ET
+BT /bold 10 Tf 1 0 0 1 72 544 Tm (I. INTRODUCTION) Tj ET
+BT /regular 10 Tf 1 0 0 1 86 526 Tm (Scholarly papers are dense, and their visual layout is) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 512 Tm (often two-column. A faithful reader must under-) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 498 Tm (stand the author\222s intent without skipping or) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 484 Tm (repeating any sentence. Hyphenated words at line) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 470 Tm (breaks are joined back together before speech.) Tj ET
+BT /regular 10 Tf 1 0 0 1 86 450 Tm (The next paragraph starts with a first-line indent,) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 436 Tm (which tells the layout engine that a new thought has) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 422 Tm (begun. Keep both paragraphs separate when reading.) Tj ET
+BT /italic 10 Tf 1 0 0 1 246 394 Tm (R = T + b   \(1\)) Tj ET
+BT /regular 10 Tf 1 0 0 1 86 366 Tm (Here R is the reading order, T is the text stream, and b) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 352 Tm (is the layout bias of the document.) Tj ET
+BT /bold 10 Tf 1 0 0 1 72 324 Tm (II. METHOD) Tj ET
+BT /regular 10 Tf 1 0 0 1 86 306 Tm (We first rebuild visual lines from positioned text) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 292 Tm (fragments. Then we search for an empty vertical band) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 278 Tm (near the middle of the page.) Tj ET
+BT /regular 10 Tf 1 0 0 1 86 258 Tm (The last sentence of this page continues on the next) Tj ET
+BT /regular 8.5 Tf 1 0 0 1 72 50 Tm (* Equal contribution. Correspondence: lab@example.org) Tj ET
+BT /regular 9 Tf 1 0 0 1 303.93 22 Tm (1) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /regular 3 0 R /bold 4 0 R /italic 5 0 R /sans 6 0 R /sansBold 7 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 1655 >>
+stream
+BT /regular 10 Tf 1 0 0 1 72 716 Tm (page with lower-case words, so the two halves are) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 702 Tm (spoken as one continuous sentence.) Tj ET
+BT /bold 10 Tf 1 0 0 1 72 674 Tm (III. RESULTS) Tj ET
+BT /regular 10 Tf 1 0 0 1 86 656 Tm (Table I reports accuracy across three page layouts.) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 642 Tm (The single-column setting reaches ninety-eight percent,) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 628 Tm (and the two-column setting reaches ninety-six percent.) Tj ET
+BT /bold 10 Tf 1 0 0 1 72 604 Tm (TABLE I. ACCURACY ACROSS LAYOUTS) Tj ET
+BT /regular 10 Tf 1 0 0 1 150 588 Tm (Method) Tj ET
+BT /regular 10 Tf 1 0 0 1 320 588 Tm (Accuracy) Tj ET
+BT /regular 10 Tf 1 0 0 1 450 588 Tm (Latency) Tj ET
+BT /regular 10 Tf 1 0 0 1 150 574 Tm (Single column) Tj ET
+BT /regular 10 Tf 1 0 0 1 334 574 Tm (98.0%) Tj ET
+BT /regular 10 Tf 1 0 0 1 452 574 Tm (0.4 s) Tj ET
+BT /regular 10 Tf 1 0 0 1 150 560 Tm (Two columns) Tj ET
+BT /regular 10 Tf 1 0 0 1 334 560 Tm (96.0%) Tj ET
+BT /regular 10 Tf 1 0 0 1 452 560 Tm (0.5 s) Tj ET
+BT /regular 10 Tf 1 0 0 1 86 534 Tm (Accuracy is measured on held-out papers, and latency) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 520 Tm (is the time needed to analyse a single page.) Tj ET
+BT /bold 10 Tf 1 0 0 1 72 492 Tm (IV. CONCLUSION) Tj ET
+BT /regular 10 Tf 1 0 0 1 86 474 Tm (Reading order can be reconstructed reliably from the) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 460 Tm (positions of text fragments. Careful column detection) Tj ET
+BT /regular 10 Tf 1 0 0 1 72 446 Tm (and paragraph stitching keep every sentence intact.) Tj ET
+BT /regular 9 Tf 1 0 0 1 303.93 22 Tm (2) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /regular 3 0 R /bold 4 0 R /italic 5 0 R /sans 6 0 R /sansBold 7 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000128 00000 n 
+0000000227 00000 n 
+0000000325 00000 n 
+0000000425 00000 n 
+0000000522 00000 n 
+0000000624 00000 n 
+0000003028 00000 n 
+0000003213 00000 n 
+0000004921 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /ID [<7a18d5a62ca14f6a18e9b9288908f22f><7a18d5a62ca14f6a18e9b9288908f22f>] >>
+startxref
+5108
+%%EOF

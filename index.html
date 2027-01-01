@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <title>Voxara — Free AI Speaking Avatar &amp; Text-to-Speech</title>
+    <meta
+      name="description"
+      content="Turn any text into natural AI speech with a lip-synced avatar. 12 neural voices, 4 expressive avatars, live highlighting — free, private, and running entirely in your browser."
+    />
+    <meta name="theme-color" content="#080b16" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Voxara — Give your words a voice." />
+    <meta
+      property="og:description"
+      content="Free AI speaking avatar with natural neural voices. No sign-up, no API keys, no uploads — everything runs privately in your browser."
+    />
+    <meta property="og:url" content="https://islams19.github.io/voxara/" />
+    <meta property="og:image" content="https://islams19.github.io/voxara/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/voxara/favicon.svg" />
+    <script src="/voxara/theme-init.js"></script>
+    <script type="module" crossorigin src="/voxara/assets/index-BcsL1qr8.js"></script>
+    <link rel="stylesheet" crossorigin href="/voxara/assets/index-D1WP6B30.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#studio">Skip to the voice studio</a>
+
+    <!-- Reusable inline icon sprite (ISC-style Lucide paths + custom Voxara icons) -->
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.7v14.6a1 1 0 0 0 1.53.85l11.4-7.3a1 1 0 0 0 0-1.68L8.53 3.85A1 1 0 0 0 7 4.7Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-resume" viewBox="0 0 24 24"><path d="M5 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M10 5.6v12.8a1 1 0 0 0 1.56.83l8.2-6.4a1 1 0 0 0 0-1.66l-8.2-6.4A1 1 0 0 0 10 5.6Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor" stroke="none"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2.6" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/><path d="M5 16l.7 1.3L7 18l-1.3.7L5 20l-.7-1.3L3 18l1.3-.7L5 16Z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v3M6 6v11M10 3v18M14 8v8M18 5v14M22 10v3"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+      <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3Z"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14Z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+      <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+      <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+      <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6"/></symbol>
+      <symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M19 20 9 12l10-8v16Z" fill="currentColor" stroke="none"/><path d="M5 19V5"/></symbol>
+      <symbol id="i-skip-forward" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8V4Z" fill="currentColor" stroke="none"/><path d="M19 5v14"/></symbol>
+      <symbol id="i-paragraph" viewBox="0 0 24 24"><path d="M13 4v16M17 4v16M19 4H9.5a4.5 4.5 0 0 0 0 9H13"/></symbol>
+    </svg>
+
+    <div class="bg-decor" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+      <span class="grid-fade"></span>
+    </div>
+
+    <header class="site-header" id="top">
+      <div class="shell header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <defs>
+                <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#9b8cff" />
+                  <stop offset="1" stop-color="#ff8f6b" />
+                </linearGradient>
+              </defs>
+              <rect width="32" height="32" rx="10" fill="url(#brandGrad)" />
+              <g fill="#0b0e1e">
+                <rect x="8" y="12.5" width="2.8" height="7" rx="1.4" />
+                <rect x="12.6" y="9" width="2.8" height="14" rx="1.4" />
+                <rect x="17.2" y="11" width="2.8" height="10" rx="1.4" />
+                <rect x="21.8" y="14" width="2.8" height="4" rx="1.4" />
+              </g>
+            </svg>
+          </span>
+          <span class="brand-name">Voxara</span>
+          <span class="brand-tag">AI Voice Studio</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary">
+          <a href="#studio">Studio</a>
+          <a href="#reader">Paper reader</a>
+          <a href="#cast">Cast &amp; voices</a>
+          <a href="#trust">Privacy &amp; limits</a>
+        </nav>
+
+        <div class="header-actions">
+          <span class="local-chip" title="Your script never leaves this browser.">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>100% local</span>
+          </span>
+          <button
+            class="icon-btn theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to light mode"
+            title="Switch theme"
+          >
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
+          <a
+            class="icon-btn header-github"
+            href="https://github.com/islams19/voxara"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View Voxara source code on GitHub (opens in a new tab)"
+            title="Open-source on GitHub"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============================== HERO ============================== -->
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+            Free forever <span class="dot-sep" aria-hidden="true">·</span> No sign-up
+            <span class="dot-sep" aria-hidden="true">·</span> No API keys
+          </p>
+          <h1 id="hero-title">Give your words a <em>voice.</em></h1>
+          <p class="hero-lead">
+            Type or paste anything. Voxara turns it into natural, expressive speech with a
+            lip-synced avatar and live word highlighting — all inside your browser, without
+            your text ever leaving your device.
+          </p>
+        </div>
+        <ul class="hero-stats" aria-label="At a glance">
+          <li class="hero-stat">
+            <span class="hero-stat-icon tint-violet"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg></span>
+            <span><strong>On-device AI</strong><small>Kokoro-82M neural voice</small></span>
+          </li>
+          <li class="hero-stat">
+            <span class="hero-stat-icon tint-coral"><svg class="icon" aria-hidden="true"><use href="#i-wave"></use></svg></span>
+            <span><strong>12 voices · 4 avatars</strong><small>American &amp; British English</small></span>
+          </li>
+          <li class="hero-stat">
+            <span class="hero-stat-icon tint-mint"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+            <span><strong>0 bytes uploaded</strong><small>No accounts, no tracking</small></span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============================== STUDIO ============================== -->
+      <section id="studio" class="studio shell" aria-label="Voxara voice studio">
+        <div class="studio-grid">
+          <!-- Stage + console -->
+          <article class="stage-card card" id="stageCard" data-state="idle" aria-label="Avatar stage and playback controls">
+            <div class="stage-card-head">
+              <div class="status-pill" id="statusPill" role="status" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="statusText">Ready</span>
+              </div>
+              <div class="engine-badge" id="engineBadge">
+                <svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg>
+                <span id="engineBadgeText">Neural AI · on-device</span>
+              </div>
+            </div>
+
+            <div class="stage" id="stage" data-speaking="false">
+              <div class="stage-aura" aria-hidden="true"></div>
+              <canvas id="waveCanvas" class="stage-canvas" aria-hidden="true"></canvas>
+              <div class="stage-rings" aria-hidden="true">
+                <span class="ring ring-1"></span>
+                <span class="ring ring-2"></span>
+                <span class="ring ring-3"></span>
+              </div>
+              <div id="avatarMount" class="avatar-mount"></div>
+
+              <div class="stage-caption-wrap">
+                <p class="stage-caption" id="stageCaption" aria-live="off">
+                  Press play and Nova will bring your words to life.
+                </p>
+              </div>
+
+              <!-- First-load model progress -->
+              <div class="stage-overlay loader-overlay" id="stageLoader" hidden>
+                <div class="loader-ring" id="loaderRing">
+                  <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+                    <circle class="loader-track" cx="60" cy="60" r="52" />
+                    <circle class="loader-progress" id="loaderProgress" cx="60" cy="60" r="52" />
+                  </svg>
+                  <span class="loader-percent" id="loaderPercent">0%</span>
+                </div>
+                <h2>Waking up the neural voice</h2>
+                <p id="loaderDetail">
+                  One-time ~110 MB download (voice model + speech runtime) from this site. Cached for next time.
+                </p>
+                <div class="loader-bar" role="progressbar" aria-label="Loading neural voice model" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loaderBar">
+                  <span id="loaderBarFill"></span>
+                </div>
+                <p class="loader-hint">Tip: press <kbd>Esc</kbd> to cancel while it loads.</p>
+              </div>
+
+              <!-- Engine error recovery -->
+              <div class="stage-overlay error-overlay" id="stageError" hidden>
+                <span class="error-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg></span>
+                <h2>Voice engine couldn’t start</h2>
+                <p id="stageErrorDetail">Something interrupted the neural voice. Your text is safe.</p>
+                <div class="error-actions">
+                  <button class="btn btn-primary btn-sm" id="retryBtn" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-restart"></use></svg>
+                    Try again
+                  </button>
+                  <button class="btn btn-ghost btn-sm" id="fallbackBtn" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-headphones"></use></svg>
+                    Use device voices
+                  </button>
+                </div>
+              </div>
+
+              <div class="stage-plate">
+                <div>
+                  <p class="plate-name" id="avatarName">Nova</p>
+                  <p class="plate-role" id="avatarRole">Warm storyteller</p>
+                </div>
+                <div class="plate-voice">
+                  <span class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span id="voiceNameBadge">Aria · US</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="console">
+              <div class="transport" role="group" aria-label="Playback controls">
+                <button class="t-btn" id="restartBtn" type="button" disabled title="Restart from the beginning">
+                  <svg class="icon" aria-hidden="true"><use href="#i-restart"></use></svg>
+                  <span>Restart</span>
+                </button>
+                <button class="t-btn t-play" id="playBtn" type="button" title="Play (Ctrl/⌘ + Enter)">
+                  <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+                  <span>Play</span>
+                </button>
+                <button class="t-btn" id="pauseBtn" type="button" disabled title="Pause">
+                  <svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg>
+                  <span>Pause</span>
+                </button>
+                <button class="t-btn" id="resumeBtn" type="button" disabled title="Resume">
+                  <svg class="icon" aria-hidden="true"><use href="#i-resume"></use></svg>
+                  <span>Resume</span>
+                </button>
+                <button class="t-btn" id="stopBtn" type="button" disabled title="Stop and rewind">
+                  <svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg>
+                  <span>Stop</span>
+                </button>
+              </div>
+
+              <div class="progress-block">
+                <div
+                  class="progress-track"
+                  id="progressTrack"
+                  role="progressbar"
+                  aria-label="Reading progress"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                >
+                  <span class="progress-fill" id="progressFill"></span>
+                </div>
+                <div class="progress-meta">
+                  <span id="timeElapsed" class="tabular">0:00</span>
+                  <span id="chunkStatus" class="chunk-status">Ready when you are</span>
+                  <span class="progress-total"><span id="timeTotal" class="tabular">0:00</span> est.</span>
+                </div>
+              </div>
+
+              <div class="sliders">
+                <div class="slider-field">
+                  <div class="slider-head">
+                    <label for="speedRange">
+                      <svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg>
+                      Speaking speed
+                    </label>
+                    <output id="speedValue" for="speedRange">1.0×</output>
+                  </div>
+                  <input
+                    type="range"
+                    id="speedRange"
+                    min="0.5"
+                    max="1.75"
+                    step="0.05"
+                    value="1"
+                    aria-describedby="speedHint"
+                  />
+                  <div class="range-ends" id="speedHint"><span>0.5× Calm</span><span>1.75× Quick</span></div>
+                </div>
+                <div class="slider-field">
+                  <div class="slider-head">
+                    <label for="volumeRange">
+                      <svg class="icon" id="volumeIcon" aria-hidden="true"><use href="#i-volume"></use></svg>
+                      Volume
+                    </label>
+                    <output id="volumeValue" for="volumeRange">80%</output>
+                  </div>
+                  <input type="range" id="volumeRange" min="0" max="100" step="1" value="80" />
+                  <div class="range-ends"><span>Mute</span><span>Full</span></div>
+                </div>
+              </div>
+
+              <p class="shortcut-hint">
+                <svg class="icon" aria-hidden="true"><use href="#i-keyboard"></use></svg>
+                <span><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd> play or pause · <kbd>Esc</kbd> stop</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- Script editor -->
+          <article class="editor-card card" id="editorCard" aria-labelledby="editor-title">
+            <div class="editor-head">
+              <div>
+                <p class="kicker">Your script</p>
+                <h2 id="editor-title">Type or paste anything.</h2>
+              </div>
+              <span class="privacy-badge" title="Nothing you type is uploaded, saved, or sent anywhere.">
+                <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                Stays on this device
+              </span>
+            </div>
+
+            <div class="sample-row" role="group" aria-label="Sample scripts">
+              <span class="sample-label">Try a sample</span>
+              <div class="sample-chips">
+                <button class="chip" type="button" data-sample="welcome">Welcome</button>
+                <button class="chip" type="button" data-sample="story">Story</button>
+                <button class="chip" type="button" data-sample="article">Article</button>
+                <button class="chip" type="button" data-sample="lesson">Lesson</button>
+              </div>
+            </div>
+
+            <div class="editor-shell" id="editorShell">
+              <div class="editor-mirror" id="highlightLayer" aria-hidden="true"></div>
+              <textarea
+                id="scriptInput"
+                class="script-input"
+                maxlength="20000"
+                spellcheck="true"
+                autocomplete="off"
+                autocapitalize="sentences"
+                placeholder="Start typing, or paste an article, script, or study notes…"
+                aria-label="Script to read aloud"
+                aria-describedby="editorHelp fieldAlert"
+              ></textarea>
+            </div>
+
+            <div class="field-alert" id="fieldAlert" role="alert" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <span id="fieldAlertText"></span>
+            </div>
+
+            <div class="editor-foot">
+              <div class="editor-stats" id="editorHelp">
+                <span><strong id="wordCount">0</strong> words</span>
+                <span class="stat-sep" aria-hidden="true">·</span>
+                <span><strong id="charCount">0</strong> / 20,000 characters</span>
+                <span class="stat-sep" aria-hidden="true">·</span>
+                <span id="estTime">≈ 0:00 listen</span>
+              </div>
+              <button class="btn btn-quiet btn-sm" id="clearBtn" type="button" title="Clear the script">
+                <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+                Clear
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================== PAPER READER ============================== -->
+      <section id="reader" class="reader shell" aria-labelledby="reader-title">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Research paper reader</p>
+            <h2 id="reader-title">Hear a paper the way it was <em>written.</em></h2>
+          </div>
+          <p class="section-lead">
+            Open a PDF and Voxara reads the actual paper aloud — title, abstract, headings,
+            paragraphs, equations and tables — in human reading order. Two-column papers are read
+            down the left column, then the right, then on to the next page.
+          </p>
+        </div>
+
+        <div class="reader-card card" id="readerShell" data-state="empty" data-playback="idle">
+          <!-- Chooser -->
+          <div class="reader-drop" id="readerDrop">
+            <div class="reader-drop-art" aria-hidden="true">
+              <svg class="icon"><use href="#i-file-text"></use></svg>
+            </div>
+            <h3>Drop a research paper here</h3>
+            <p class="reader-drop-lead">
+              PDF only. Everything happens on this device — the file is never uploaded, stored,
+              or sent to a server.
+            </p>
+            <div class="reader-drop-actions">
+              <button class="btn btn-primary" id="readerChooseBtn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+                Choose a PDF
+              </button>
+              <input
+                class="sr-only"
+                type="file"
+                id="readerFile"
+                accept="application/pdf,.pdf"
+                aria-label="Choose a PDF paper"
+              />
+              <button class="btn btn-quiet" id="readerSampleTwo" type="button" data-reader-sample="two-column">
+                <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+                Try a two-column sample
+              </button>
+              <button class="btn btn-quiet" id="readerSampleSingle" type="button" data-reader-sample="single-column">
+                <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+                Try a single-column sample
+              </button>
+            </div>
+            <p class="reader-drop-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+              <span>
+                No OCR: scanned, image-only PDFs have no text layer, and Voxara says so honestly
+                instead of guessing. Only the paper’s name and your last reading position are
+                saved locally.
+              </span>
+            </p>
+          </div>
+
+          <!-- Loading -->
+          <div class="reader-stage-panel" id="readerLoading" hidden>
+            <div class="reader-spinner" aria-hidden="true"></div>
+            <h3 id="readerLoadingTitle">Opening your paper…</h3>
+            <p class="reader-panel-text" id="readerLoadingText">Reading the PDF’s text layer on this device.</p>
+          </div>
+
+          <!-- Password prompt -->
+          <div class="reader-stage-panel" id="readerLock" hidden>
+            <div class="reader-drop-art" aria-hidden="true"><svg class="icon"><use href="#i-lock"></use></svg></div>
+            <h3>This PDF is password-protected</h3>
+            <p class="reader-panel-text">
+              Enter the document’s open password. It stays in this tab and is never stored.
+            </p>
+            <form class="reader-password-form" id="readerPasswordForm" novalidate>
+              <label for="readerPasswordInput">PDF password</label>
+              <input
+                type="password"
+                id="readerPasswordInput"
+                name="reader-password"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="readerPasswordError"
+              />
+              <p class="reader-form-error" id="readerPasswordError" role="alert" hidden></p>
+              <div class="reader-panel-actions">
+                <button class="btn btn-primary" type="submit" id="readerPasswordSubmit">
+                  <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                  Unlock PDF
+                </button>
+                <button class="btn btn-quiet" type="button" id="readerLockCancel">Choose a different PDF</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Load error -->
+          <div class="reader-stage-panel" id="readerError" hidden role="alert">
+            <div class="reader-drop-art is-error" aria-hidden="true"><svg class="icon"><use href="#i-alert"></use></svg></div>
+            <h3 id="readerErrorTitle">That PDF couldn’t be opened</h3>
+            <p class="reader-panel-text" id="readerErrorDetail"></p>
+            <div class="reader-panel-actions">
+              <button class="btn btn-primary" id="readerErrorChoose" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+                Choose another PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Workspace -->
+          <div class="reader-workspace" id="readerWorkspace" hidden>
+            <div class="reader-topbar">
+              <div class="reader-file">
+                <span class="reader-file-icon" aria-hidden="true"><svg class="icon"><use href="#i-file-text"></use></svg></span>
+                <div class="reader-file-text">
+                  <h3 id="readerFileName">paper.pdf</h3>
+                  <p id="readerFileMeta">2 pages · two-column · 29 sentences · 398 words</p>
+                </div>
+              </div>
+              <div class="reader-topbar-right">
+                <div class="status-pill reader-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="readerStatusText" role="status" aria-live="polite">Ready</span>
+                </div>
+                <button class="btn btn-quiet btn-sm" id="readerChangePdf" type="button">
+                  <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+                  Open another
+                </button>
+              </div>
+            </div>
+
+            <p class="reader-notice" id="readerNotice" role="status" hidden></p>
+
+            <div class="reader-playback-error" id="readerPlaybackError" role="alert" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <div class="reader-playback-error-text">
+                <strong id="readerPlaybackErrorTitle">Playback stopped</strong>
+                <p id="readerPlaybackErrorDetail"></p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="readerPlaybackRetry" type="button">Try again</button>
+            </div>
+
+            <div class="reader-controls">
+              <div class="reader-transport" role="group" aria-label="Reader playback controls">
+                <button class="t-btn t-play" id="readerPlay" type="button" title="Play">
+                  <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+                  <span>Play</span>
+                </button>
+                <button class="t-btn" id="readerPause" type="button" title="Pause" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg>
+                  <span>Pause</span>
+                </button>
+                <button class="t-btn" id="readerResume" type="button" title="Resume" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-resume"></use></svg>
+                  <span>Resume</span>
+                </button>
+                <button class="t-btn" id="readerStop" type="button" title="Stop and rewind" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg>
+                  <span>Stop</span>
+                </button>
+                <button class="t-btn" id="readerRestart" type="button" title="Restart from the beginning" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-restart"></use></svg>
+                  <span>Restart</span>
+                </button>
+              </div>
+
+              <div class="reader-skips" role="group" aria-label="Move through the paper">
+                <button class="r-skip" id="readerPrevParagraph" type="button" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-paragraph"></use></svg>
+                  <span>Previous paragraph</span>
+                </button>
+                <button class="r-skip" id="readerPrevSentence" type="button" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-skip-back"></use></svg>
+                  <span>Previous sentence</span>
+                </button>
+                <button class="r-skip" id="readerNextSentence" type="button" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-skip-forward"></use></svg>
+                  <span>Next sentence</span>
+                </button>
+                <button class="r-skip" id="readerNextParagraph" type="button" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-paragraph"></use></svg>
+                  <span>Next paragraph</span>
+                </button>
+              </div>
+
+              <div class="reader-settings">
+                <div class="slider-field reader-speed">
+                  <div class="slider-head">
+                    <label for="readerSpeed">
+                      <svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg>
+                      Reading speed
+                    </label>
+                    <output id="readerSpeedValue" for="readerSpeed">1.0×</output>
+                  </div>
+                  <input
+                    type="range"
+                    id="readerSpeed"
+                    min="0.5"
+                    max="3"
+                    step="0.05"
+                    value="1"
+                    aria-describedby="readerSpeedHint"
+                  />
+                  <div class="range-ends" id="readerSpeedHint"><span>0.5× Calm</span><span>3× Fast</span></div>
+                </div>
+                <div class="reader-field">
+                  <label for="readerEngine">Voice engine</label>
+                  <div class="select-wrap">
+                    <select id="readerEngine">
+                      <option value="neural">Neural AI · on-device</option>
+                      <option value="device">Device voices · system</option>
+                    </select>
+                    <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                  </div>
+                </div>
+                <div class="reader-field">
+                  <label for="readerVoice">Reading voice</label>
+                  <div class="select-wrap">
+                    <select id="readerVoice"></select>
+                    <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+                  </div>
+                </div>
+                <p class="reader-voice-hint" id="readerVoiceHint">
+                  Voices and volume are shared with the studio above.
+                </p>
+              </div>
+            </div>
+
+            <div class="reader-progress">
+              <div
+                class="progress-track"
+                id="readerProgressTrack"
+                role="progressbar"
+                aria-label="Paper reading progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <span class="progress-fill" id="readerProgressFill"></span>
+              </div>
+              <div class="progress-meta">
+                <span id="readerProgressText">Sentence 1 of 29</span>
+                <span id="readerProgressPercent" class="tabular">0%</span>
+              </div>
+            </div>
+
+            <div class="reader-body">
+              <div class="reader-viewer-col">
+                <div class="reader-viewer-bar" role="group" aria-label="PDF viewer controls">
+                  <div class="reader-viewer-group">
+                    <button class="r-icon-btn" id="readerPrevPage" type="button" aria-label="Previous page" title="Previous page">
+                      <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+                    </button>
+                    <span class="reader-page-label" id="readerPageLabel" aria-live="polite">Page 1 of 2</span>
+                    <button class="r-icon-btn" id="readerNextPage" type="button" aria-label="Next page" title="Next page">
+                      <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                    </button>
+                  </div>
+                  <div class="reader-viewer-group">
+                    <button class="r-icon-btn" id="readerZoomOut" type="button" aria-label="Zoom out" title="Zoom out">
+                      <svg class="icon" aria-hidden="true"><use href="#i-zoom-out"></use></svg>
+                    </button>
+                    <span class="reader-zoom-label tabular" id="readerZoomLabel">100%</span>
+                    <button class="r-icon-btn" id="readerZoomIn" type="button" aria-label="Zoom in" title="Zoom in">
+                      <svg class="icon" aria-hidden="true"><use href="#i-zoom-in"></use></svg>
+                    </button>
+                    <button class="btn btn-quiet btn-sm" id="readerZoomReset" type="button" title="Reset zoom to fit width">
+                      Fit width
+                    </button>
+                  </div>
+                  <div class="reader-viewer-group reader-viewer-read">
+                    <label class="reader-follow" for="readerFollow">
+                      <input type="checkbox" id="readerFollow" checked />
+                      <span>Follow along</span>
+                    </label>
+                    <button class="btn btn-primary btn-sm" id="readerReadPage" type="button">
+                      <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+                      <span id="readerReadPageLabel">Read from page 1</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="reader-viewport" id="readerViewport" tabindex="0" aria-label="PDF page viewer">
+                  <div class="reader-page-wrap" id="readerPageWrap">
+                    <canvas id="readerCanvas" class="reader-canvas" aria-label="Current PDF page"></canvas>
+                    <div class="reader-overlay" id="readerOverlay" aria-hidden="true"></div>
+                    <div class="reader-page-note" id="readerPageNote" hidden></div>
+                  </div>
+                </div>
+                <p class="reader-viewer-hint">
+                  <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                  <span>Click any sentence or paragraph on the page to start reading from there.</span>
+                </p>
+              </div>
+
+              <aside class="reader-side" aria-label="Paper outline and transcript">
+                <div class="reader-side-block">
+                  <div class="reader-side-head">
+                    <h3>Outline</h3>
+                    <span id="readerSectionCount">Sections</span>
+                  </div>
+                  <div class="reader-outline" id="readerOutline"></div>
+                </div>
+                <div class="reader-side-block reader-side-transcript">
+                  <div class="reader-side-head">
+                    <h3>Transcript</h3>
+                    <span id="readerUnitCount">Sentences</span>
+                  </div>
+                  <div class="reader-transcript" id="readerTranscript" tabindex="0" aria-label="Reading order transcript"></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== CAST ============================== -->
+      <section id="cast" class="cast shell" aria-labelledby="cast-title">
+        <div class="section-head">
+          <div>
+            <p class="kicker">The cast</p>
+            <h2 id="cast-title">Pick a face. Find a <em>voice.</em></h2>
+          </div>
+          <p class="section-lead">
+            Four expressive avatars and twelve open neural voices. Mix and match freely — the
+            face reacts live to whichever voice you choose.
+          </p>
+        </div>
+
+        <div class="avatar-picker" id="avatarPicker" role="radiogroup" aria-label="Choose an avatar"></div>
+
+        <div class="voice-panel card">
+          <div class="voice-panel-head">
+            <div>
+              <h3>Voice library</h3>
+              <p id="voicePanelNote">
+                Kokoro-82M neural voices. Pick a voice — it applies from the very next sentence.
+              </p>
+            </div>
+            <div class="engine-switch" role="radiogroup" aria-label="Voice engine">
+              <label class="engine-option">
+                <input type="radio" name="engine" value="neural" checked />
+                <span><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>Neural AI</span>
+              </label>
+              <label class="engine-option">
+                <input type="radio" name="engine" value="device" />
+                <span><svg class="icon" aria-hidden="true"><use href="#i-headphones"></use></svg>Device voices</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="voice-filters" id="voiceFilters" role="group" aria-label="Filter neural voices">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All <span>12</span></button>
+            <button class="filter-chip" type="button" data-filter="us" aria-pressed="false">American <span>9</span></button>
+            <button class="filter-chip" type="button" data-filter="uk" aria-pressed="false">British <span>3</span></button>
+          </div>
+
+          <div class="voice-grid" id="voiceGrid" role="radiogroup" aria-label="Choose a neural voice"></div>
+
+          <div class="device-panel" id="devicePanel" hidden>
+            <div class="device-picker">
+              <label for="deviceVoiceSelect">Installed device voices</label>
+              <div class="select-wrap">
+                <select id="deviceVoiceSelect" aria-describedby="deviceNote"></select>
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+              </div>
+            </div>
+            <p class="device-note" id="deviceNote">
+              Device voices are supplied by your browser and operating system. They start instantly
+              and need no download, but availability, languages, and naturalness vary by device.
+            </p>
+            <div class="device-empty" id="deviceEmpty" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+              <span>No device voices were found in this browser. Switch back to <strong>Neural AI</strong> to keep going.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== TRUST ============================== -->
+      <section id="trust" class="trust shell" aria-labelledby="trust-title">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Why it’s free &amp; private</p>
+            <h2 id="trust-title">A real voice studio. <em>Zero strings.</em></h2>
+          </div>
+          <p class="section-lead">
+            No subscriptions, API keys, credit cards, or hidden catch. Just open-source AI doing
+            the work on hardware you already own.
+          </p>
+        </div>
+
+        <div class="trust-grid">
+          <article class="trust-card card">
+            <span class="trust-icon tint-violet"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></span>
+            <h3>Free, truly — now and later</h3>
+            <p>
+              Voxara is an open-source static site powered by the Apache-2.0 licensed Kokoro-82M
+              model. There is no paid tier, no metered API, and no server bill waiting to appear.
+              Hosting is designed to fit inside GitHub Pages’ free tier.
+            </p>
+          </article>
+          <article class="trust-card card">
+            <span class="trust-icon tint-mint"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+            <h3>Private by architecture</h3>
+            <p>
+              There is no backend to store your script or papers. Text and PDF files stay in this
+              tab, generated audio lives briefly in memory, and only harmless preferences (theme,
+              avatar, voice, speed, volume) plus a paper’s name and last reading position are saved
+              locally. No cookies, no analytics, no accounts.
+            </p>
+          </article>
+          <article class="trust-card card">
+            <span class="trust-icon tint-coral"><svg class="icon" aria-hidden="true"><use href="#i-wave"></use></svg></span>
+            <h3>Natural, not robotic</h3>
+            <p>
+              Kokoro-82M is a compact neural text-to-speech model with remarkably human prosody.
+              Voxara synthesizes sentence by sentence so speech starts sooner, long articles stay
+              smooth, and pauses at punctuation feel natural.
+            </p>
+          </article>
+          <article class="trust-card card">
+            <span class="trust-icon tint-gold"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span>
+            <h3>Honest about the limits</h3>
+            <p>
+              The neural engine needs a one-time ~110 MB download (voice model + speech runtime)
+              and runs best on a modern desktop or recent phone with WebAssembly. Word highlighting
+              and lip-sync are estimated from the generated audio, so they’re expressive rather than
+              phoneme-exact.
+            </p>
+          </article>
+        </div>
+
+        <div class="fine-print card">
+          <div class="fine-print-head">
+            <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+            <h3>Good to know before you share it</h3>
+          </div>
+          <ul class="fine-print-list">
+            <li>
+              <strong>First play downloads the voice engine.</strong> About 110 MB is fetched once
+              from this site — an 88 MB neural voice model, a 21 MB speech runtime, and ~0.5 MB for
+              the selected voice — and cached by your browser. Later plays load from cache. Until
+              then, <strong>Device voices</strong> works instantly.
+            </li>
+            <li>
+              <strong>Neural voices are English-only here.</strong> The twelve bundled voices cover
+              American and British English. For other languages, try Device voices and pick a
+              matching system voice — support depends on your browser and OS.
+            </li>
+            <li>
+              <strong>Speed uses pitch-preserving playback.</strong> Changing speed mid-sentence
+              applies immediately in Neural AI mode. In Device mode, the new speed applies from the
+              next sentence.
+            </li>
+            <li>
+              <strong>Highlighting is sentence-exact, word-approximate.</strong> Each sentence’s
+              audio is generated separately, so sentence timing is precise; words within a sentence
+              are paced by length and punctuation.
+            </li>
+            <li>
+              <strong>Best experienced in current Chrome, Edge, Firefox, or Safari.</strong> The
+              neural engine requires WebAssembly. Device mode uses the Web Speech API, whose voices
+              and pause behavior vary by browser.
+            </li>
+            <li>
+              <strong>Paper reader: no OCR, and layout is heuristic.</strong> Voxara reads a PDF’s
+              real text layer on this device — scanned or image-only PDFs have nothing to read and
+              are refused honestly. Reading order is reconstructed from layout geometry; unusual
+              multi-column or floated layouts may need the transcript or click-to-read to pick the
+              right starting sentence. PDFs up to 200 MB are supported, and passwords are used only
+              in memory.
+            </li>
+            <li>
+              <strong>PDFs never leave your device.</strong> Only the paper’s file name, a
+              fingerprint, and your last sentence/page/zoom/speed are stored locally
+              (<code>voxara.reader.v1</code>) so you can resume later. The PDF bytes and extracted
+              text are never uploaded or saved, and nothing is stored until a PDF is opened.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Voxara — back to top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="32" height="32">
+                <rect width="32" height="32" rx="10" fill="url(#brandGrad)" />
+                <g fill="#0b0e1e">
+                  <rect x="8" y="12.5" width="2.8" height="7" rx="1.4" />
+                  <rect x="12.6" y="9" width="2.8" height="14" rx="1.4" />
+                  <rect x="17.2" y="11" width="2.8" height="10" rx="1.4" />
+                  <rect x="21.8" y="14" width="2.8" height="4" rx="1.4" />
+                </g>
+              </svg>
+            </span>
+            <span class="brand-name">Voxara</span>
+          </a>
+          <p>
+            Open-source AI speaking avatar and paper reader. Built with Kokoro-82M, kokoro-js,
+            ONNX Runtime Web, PDF.js, and the Web Speech API.
+          </p>
+        </div>
+        <nav class="footer-links" aria-label="Project links">
+          <a href="https://github.com/islams19/voxara" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+            Source code
+          </a>
+          <a href="https://github.com/islams19/voxara/blob/main/docs/TESTING_REPORT.md" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+            Testing report
+          </a>
+          <a href="https://github.com/islams19/voxara/blob/main/docs/CODE_WALKTHROUGH.md" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-file-text"></use></svg>
+            Code walkthrough
+          </a>
+          <a href="https://github.com/islams19/voxara/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+            Licenses
+          </a>
+        </nav>
+        <div class="footer-meta">
+          <p>© <span id="year">2026</span> Voxara · MIT License · No cookies, no analytics, no uploads.</p>
+          <p class="footer-note">Made for reading, learning, and sharing — freely.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <svg class="icon" id="toastIcon" aria-hidden="true"><use href="#i-check"></use></svg>
+      <span id="toastText"></span>
+    </div>
+
+  </body>
+</html>
