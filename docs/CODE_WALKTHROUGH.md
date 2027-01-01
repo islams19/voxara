@@ -61,6 +61,60 @@ shared by both modes**, while the reader owns its own playback/state/viewer code
 host interface keeps the reader decoupled from studio internals and still guarantees only
 one mode speaks at a time.
 
+### What this diagram means in plain English
+
+Think of Voxara as one small app with two front doors (the **Studio** and the **Paper
+Reader**) sharing one voice backstage.
+
+- **`index.html`** is the page the browser opens. It contains the visible layout and loads
+  the single JavaScript entry point.
+- **`src/main.ts`** is the "brain" and coordinator. It starts the Studio, keeps track of
+  whether audio is idle, loading, playing or paused, runs the animation loop for the
+  avatar's mouth, saves user preferences, handles keyboard shortcuts, and connects the
+  Paper Reader to the shared voice system. It is also the only place where the two modes
+  are told not to speak at the same time.
+- **`src/tts.worker.ts`** is a separate background thread (a Web Worker) that does the
+  heavy AI work. It loads the Kokoro-82M speech model and ONNX Runtime (WebAssembly) once,
+  turns text into WAV audio, and sends the audio back. Because it runs in the background,
+  the page stays responsive while speech is generated.
+- **`src/neural.ts`** (`NeuralClient`) is the phone line between the main page and that
+  worker. It sends requests like "generate this sentence", passes along progress updates,
+  matches each reply to the request that asked for it, supports cancellation, and restarts
+  cleanly if the worker fails. Both Studio and Reader use this same client, so the model is
+  downloaded and loaded only once.
+- **`src/device.ts`** (`DevicePlayer`) is the adapter for the browser's built-in voices
+  (the Web Speech API). It talks to `speechSynthesis`, reports start/end/error events,
+  handles pause/resume, and ignores late events from old utterances.
+- **`src/text.ts`** prepares Studio text: it checks the script, splits it into sentences,
+  and estimates how long playback will take.
+- **`src/highlight.ts`** highlights the sentence/word currently being spoken in the Studio
+  editor and scrolls it into view.
+- **`src/avatars.ts`, `src/rig.ts`, `src/visualizer.ts`** draw the animated avatar, move its
+  mouth in time with the audio envelope, and render the visualizer effect on the stage.
+- **`src/reader/`** is the whole Paper Reader, kept in its own folder:
+  - **`ui.ts`** owns the reader screen: the file chooser, loading/lock/error states, the
+    rendered PDF page, highlight overlay, outline, transcript, controls and saved position.
+  - **`player.ts`** (`ReaderPlayer` + `ReaderHost`) plays a paper sentence by sentence,
+    prepares the next sentence while the current one plays, caches audio, and asks the app
+    for the current voice/settings through the small `ReaderHost` interface.
+  - **`pdf.ts`** loads PDF.js only when a PDF is actually opened, extracts positioned text
+    from each page, renders pages to the viewer, and turns password/corrupt/scanned errors
+    into clear messages.
+  - **`paper.ts`** is the pure reading-order engine. It takes the positioned text pieces and
+    works out titles, columns, headings, paragraphs, tables, equations, footnotes and
+    sentences in the order a human would read them — including sentences that continue
+    across columns or pages. It has no browser or PDF.js dependencies, which makes it fast
+    and easy to test.
+  - **`store.ts`** saves only a tiny reading-position record under the separate
+    `voxara.reader.v1` key (file fingerprint, page, sentence, zoom, speed) — never the PDF
+    itself or its text.
+
+**The flow in one sentence:** the user clicks Play → `main.ts` (or the reader's
+`ReaderPlayer`) asks the shared `NeuralClient` for audio (or `DevicePlayer` for a browser
+voice) → the worker generates the audio on-device → the main page plays it through a
+hidden `<audio>` element while updating highlighting and lip-sync → the next sentence is
+prepared in advance and old audio is released to keep memory low.
+
 ---
 
 ## 3. The voice-engine connector (the most important integration layer)
