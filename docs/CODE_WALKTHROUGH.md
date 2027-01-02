@@ -10,7 +10,7 @@ decisions quickly, without reading every file first.
 > project is the **voice-engine connector**: the adapter layer that connects the UI
 > (studio and paper reader) to the two local voice engines (Kokoro neural TTS in a Web
 > Worker and the browser's Web Speech API). It is described in detail in §3. If an
-> interviewer asks "where is your voice-agent connector?", point to `ReaderHost` +
+> interviewer asks "where is your voice-agent connector?", I will point to `ReaderHost` +
 > `NeuralClient` + `src/tts.worker.ts` + `DevicePlayer` and the host adapter in
 > `src/main.ts`.
 
