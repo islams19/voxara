@@ -61,7 +61,7 @@ shared by both modes**, while the reader owns its own playback/state/viewer code
 host interface keeps the reader decoupled from studio internals and still guarantees only
 one mode speaks at a time.
 
-### What this diagram means in plain English
+### What this diagram means
 
 Think of Voxara as one small app with two front doors (the **Studio** and the **Paper
 Reader**) sharing one voice backstage.
